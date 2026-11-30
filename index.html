@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alternativa per l'Escala — Web i benchmarking</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Lora:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: municipal, proper i amb força · IDEA: units pel canvi; el quadrat del logo com a mòdul · PICTURE: ocells, mapa de meses, fitxes de persones · COLOUR: blanc, negre i verd/vermell/blau/groc de marca · LAYOUT: home + pàgines interiors amb menú Nua i footer TAS */
+:root{--g:#36AE29;--r:#B21401;--b:#5271FF;--y:#FFB54A;--sea:#0182a1;--navy:#14315c;--teal:#3f8aa1;
+--H:'Inter Tight',Helvetica,Arial,sans-serif;--W:'Unbounded',sans-serif;--A:'Anton',Impact,sans-serif;--N:'Newsreader',Georgia,serif;--L:'Lora',Georgia,serif;--M:'Montserrat',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:#fff;color:#000;font:16px/1.5 var(--H);overflow-x:clip}
+body.inner{padding-top:102px}
+@media(hover:hover) and (pointer:fine){body,a,button,input,select,textarea,label{cursor:none}}
+a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0}
+.in{max-width:1440px;margin:0 auto;padding:0 clamp(16px,2.6vw,40px)}
+
+#cur{position:fixed;left:0;top:0;width:12px;height:12px;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1);display:none}
+#cur.big{width:90px;height:90px}
+@media(hover:hover) and (pointer:fine){#cur{display:block}}
+
+.logo{display:inline-grid;grid-template-columns:1fr 1fr;gap:.05em}
+.logo i{aspect-ratio:1;display:grid;place-items:center;color:#fff;font:700 .26em var(--W);font-style:normal}
+.logo i:nth-child(1){background:var(--g)}.logo i:nth-child(2){background:var(--r)}.logo i:nth-child(3){background:var(--b)}.logo i:nth-child(4){background:var(--y)}
+
+/* NAV — Nua */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:#fff;border-top:6px solid #000;border-bottom:1px solid #eee;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+body.home .nav{transform:translateY(-110%)}
+body.home .nav.on{transform:none}
+.nav .in{display:flex;align-items:center;height:96px;gap:clamp(30px,4.5vw,70px);max-width:none}
+.nav .lg{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.nav .lg .logo{width:46px;font-size:46px}
+.nav .lg b{font:800 15px/1.02 var(--W);text-transform:uppercase;color:#1f2a1c}
+.nav ul{display:flex;gap:clamp(22px,3.2vw,56px);list-style:none;font:400 19px var(--H);text-transform:uppercase;color:#1f2a1c;flex:1}
+.nav ul a{text-decoration:none;white-space:nowrap;text-underline-offset:6px}
+.nav ul a:hover,.nav ul a.cur{text-decoration:underline}
+.nav .ic{display:flex;gap:26px;align-items:center;flex:none}
+.nav .ic svg{width:25px;height:25px}
+.lang{display:flex;gap:6px;font:500 15px var(--H)}
+.lang button{opacity:.35}.lang button.on{opacity:1}
+.burger{display:none;font:500 16px var(--H);text-transform:uppercase}
+@media(max-width:1180px){.nav ul{display:none}.burger{display:block}.nav .ic{margin-left:auto}.nav .in{height:76px}body.inner{padding-top:82px}}
+.mnav{position:fixed;inset:0;background:#fff;z-index:60;display:none;flex-direction:column;padding:24px;gap:4px}
+.mnav.on{display:flex}
+.mnav a{font:800 30px/1.35 var(--W);text-transform:uppercase;text-decoration:none;border-bottom:1px solid #000}
+
+/* capçalera de pàgina interior */
+.ph-head{padding-top:clamp(50px,6vw,90px);padding-bottom:40px}
+.ph-head h1{font:600 clamp(64px,10vw,170px)/.86 var(--H);letter-spacing:-.055em}
+.ph-head p{font:400 clamp(18px,1.6vw,24px)/1.35 var(--H);max-width:760px;margin-top:26px}
+
+/* FOOTER — TAS amb el logo real */
+footer{background:#000;color:#fff;padding:36px 0 34px;margin-top:0}
+footer .in{max-width:none}
+footer .top{display:flex;justify-content:space-between;gap:20px;font:400 16px/1.4 var(--H)}
+footer .top a{text-decoration:none}
+footer .gl{margin:110px 0 120px;display:flex;align-items:flex-end;gap:clamp(20px,3vw,50px);flex-wrap:wrap}
+footer .gl .logo{width:clamp(200px,21vw,320px);font-size:clamp(200px,21vw,320px)}
+footer .gl b{font:800 clamp(20px,2.2vw,34px)/1 var(--W);text-transform:uppercase;letter-spacing:-.01em}
+footer .bot{display:grid;grid-template-columns:1.1fr .6fr 2fr 1fr 1fr .9fr;gap:20px;font:400 16px/1.4 var(--H);align-items:end}
+footer .bot a{text-decoration:none;margin-right:10px}
+footer .bot a:hover{text-decoration:underline}
+@media(max-width:900px){footer .bot{grid-template-columns:1fr 1fr}}
+
+.pf svg{width:100%;height:100%;display:block}
+.bm{position:fixed;right:16px;bottom:16px;z-index:40;background:#fff;color:#000;font:600 12px var(--H);text-transform:uppercase;padding:10px 14px;text-decoration:none;border:1px solid #000}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* PORTADA — Fjord / enroute */
+.hero{height:100svh;min-height:540px;position:relative;overflow:hidden;background:var(--sea) url(aerial_hero.jpg) center 70%/cover;display:flex;flex-direction:column;justify-content:flex-end}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 35%,#0006)}
+.hero .tag{position:relative;z-index:1;color:#fff;font:400 clamp(22px,2.6vw,40px)/1 var(--N);margin:0 0 .4vw 2.6vw}
+.hero h1{position:relative;z-index:1;color:#fff;font:900 16vw/.9 var(--W);letter-spacing:-.045em;white-space:nowrap;margin:0 0 .4vw 1.6vw}
+
+/* PARAULES — Avellana */
+.mq{overflow:hidden;padding:clamp(60px,8vw,120px) 0}
+.mq .row{display:flex;white-space:nowrap;font:400 clamp(44px,6.6vw,104px)/1.32 var(--H);letter-spacing:-.025em}
+.mq .row>span{display:flex;flex:none;animation:mq 55s linear infinite}
+.mq .row:nth-child(even)>span{animation-direction:reverse;animation-duration:65s}
+.mq .row:nth-child(3)>span{animation-duration:48s}
+.mq em{font-style:normal;padding:0 .32em}
+.mq b{font-weight:300}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* BARRIS — ESN */
+.barris{padding:clamp(70px,8vw,120px) 0;border-top:1px solid #000}
+.bh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:46px}
+.bh h2{font:700 clamp(44px,6vw,96px)/.95 var(--L);color:var(--navy);letter-spacing:-.02em}
+.bh h2 em{font-style:normal;color:var(--b)}
+.bh p{font:400 clamp(17px,1.4vw,21px)/1.45 var(--M);color:#333}
+.map{position:relative;border-radius:22px;overflow:hidden;background:#d7e4ee}
+.z{fill-opacity:.45}
+.map svg{display:block;width:100%;height:auto}
+.z{fill-opacity:.32;transition:fill-opacity .25s;cursor:pointer}
+.z:hover,.z.sel{fill-opacity:.72}
+.mk{cursor:pointer}
+.mk rect.f{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.mk:hover rect.f{transform:scale(1.1)}
+.mk text{font:800 44px var(--W);fill:#fff;pointer-events:none}
+.mk .lb{font:600 22px var(--M);paint-order:stroke;stroke:#fff;stroke-width:6px;fill:#14315c;letter-spacing:.08em}
+.pop{position:absolute;width:310px;background:#fff;border-radius:16px;box-shadow:0 24px 60px -12px #0005;padding:14px;display:none;z-index:3}
+.pop.on{display:block;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.pop .pf{aspect-ratio:1;border-radius:10px;overflow:hidden;margin-bottom:12px}
+.pop small{font:600 11px var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.pop h3{font:700 24px var(--L);color:var(--navy);margin:2px 0 6px}
+.pop q{font:italic 400 18px/1.3 var(--N);display:block}
+.pop a{display:inline-block;margin-top:12px;font:500 12px var(--M);letter-spacing:.17em;text-transform:uppercase;color:var(--teal);text-decoration:none}
+.pop .x{position:absolute;top:8px;right:12px;font-size:22px;color:#fff;text-shadow:0 1px 4px #0006}
+.zoom{position:absolute;top:16px;right:16px;background:#fff;border-radius:6px;box-shadow:0 2px 8px #0002;display:flex;flex-direction:column}
+.zoom button{width:40px;height:40px;font-size:22px}.zoom button+button{border-top:1px solid #ddd}
+.mfoot{display:flex;justify-content:space-between;font:400 15px var(--M);color:#333;margin-top:14px;gap:20px;flex-wrap:wrap}
+.sw{display:none}@media(max-width:700px){.sw{display:inline}}
+.mfoot i{display:inline-block;width:10px;height:10px;background:var(--teal);margin-right:10px}
+.leg{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.leg button{display:flex;gap:10px;align-items:center;border:1px solid #d5d5d5;border-radius:40px;padding:6px 16px 6px 6px;font:500 14px var(--M);transition:background .2s,color .2s}
+.leg button i{width:28px;height:28px;background:var(--c);color:#fff;font:800 13px var(--W);font-style:normal;display:grid;place-items:center}
+.leg button:hover,.leg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:900px){.bh{grid-template-columns:1fr}.mk .lb{display:none}.pop{left:10px!important;right:10px;top:10px!important;width:auto;display:none}.pop.on{display:grid;grid-template-columns:110px 1fr;gap:12px}.pop .pf{margin:0}}
+
+/* ACTES — TSO */
+.tso{background:#000;color:#fff;padding:clamp(70px,8vw,110px) 0 90px}
+.tso h2{font:400 clamp(48px,6vw,96px)/1 var(--N);letter-spacing:-.025em;margin-bottom:60px}
+.ev{display:grid;grid-auto-flow:column;grid-auto-columns:calc(100%/6);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ev::-webkit-scrollbar{display:none}
+.ev article{border-left:1px solid #555;padding:28px 24px 24px;height:300px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;transition:background .25s,color .25s}
+.ev article:hover{background:#fff;color:#000}
+.ev small{font:400 14px var(--H)}
+.ev h3{font:400 30px/1.08 var(--N);letter-spacing:-.02em;margin-top:4px}
+.ev .dt{display:flex;justify-content:space-between;align-items:flex-end;font:400 17px/1.2 var(--H)}
+.ev .gc{font:500 12px var(--H);text-decoration:none;border:1px solid currentColor;padding:5px 9px;display:inline-block;margin-top:16px;opacity:0;transition:opacity .2s}
+.ev article:hover .gc,.ev .gc:focus{opacity:1}
+@media(hover:none){.ev .gc{opacity:1}}
+.tbar{display:flex;justify-content:space-between;align-items:center;margin-top:56px}
+.tbar a{display:flex;gap:14px;align-items:center;font:600 17px var(--H);text-decoration:none}
+.arr{display:flex;gap:26px}.arr button{font-size:34px;line-height:1}
+@media(max-width:1100px){.ev{grid-auto-columns:calc(100%/3)}}
+@media(max-width:640px){.ev{grid-auto-columns:80%}}
+
+/* MULTIMÈDIA — 27b */
+.b27{background:#000;color:#fff;padding:16px 0 100px;border-top:1px solid #222}
+.b27 h2{font:700 clamp(54px,7vw,110px)/.85 var(--H);letter-spacing:-.05em;margin-bottom:24px}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,24vw,350px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car figure{scroll-snap-align:start}
+.car .im{aspect-ratio:4/5;background:#222 center/cover;transition:transform .4s}
+.car figure:hover .im{transform:scale(.97)}
+.car figcaption{color:#8a8a8a;font:500 15px/1.25 var(--H);margin-top:14px}
+.car figcaption b{color:#fff;font-weight:600;display:block}
+.cbar{display:flex;justify-content:flex-end;gap:26px;margin-top:26px}.cbar button{font-size:34px;line-height:1}
+
+.semper{background:radial-gradient(120% 70% at 50% 120%,#1f5466 0%,#1b2a31 45%,#1a1c1d 75%);color:#fff;padding:120px 0 110px;margin-top:-102px;padding-top:200px}
+.semper .g{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ring{width:300px;aspect-ratio:1;animation:rot 40s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ring text{font:600 20px var(--W);letter-spacing:.18em;fill:#fff;text-transform:uppercase}
+.semper h1{font:400 clamp(38px,4.2vw,68px)/1.12 var(--H);letter-spacing:-.025em}
+.semper h1 span{background:linear-gradient(90deg,#fde3c4,var(--y) 60%,#ff9a3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.semper .body{font:400 clamp(24px,2.3vw,38px)/1.22 var(--H);letter-spacing:-.02em;margin-top:120px}
+.semper .body p+p{margin-top:40px}
+.facts{margin-top:70px;display:grid;gap:26px}
+.facts div{border-top:1px solid #ffffff40;padding-top:12px;display:grid;grid-template-columns:120px 1fr;align-items:baseline}
+.facts dt{font:400 44px/1 var(--H);letter-spacing:-.03em}
+.facts dd{font:400 17px var(--H);color:#c9d3d6}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{aspect-ratio:1.6;padding:clamp(18px,2vw,30px);text-align:left;display:flex;flex-direction:column;justify-content:space-between;font:800 clamp(30px,3.6vw,58px)/1 var(--H);letter-spacing:-.03em;transition:filter .2s}
+.tabs button small{font:500 14px var(--H);letter-spacing:0;opacity:.8}
+.tabs button:not(.on){filter:saturate(.85)}
+.tabs button.on{box-shadow:inset 0 -10px 0 #0003}
+.band{padding:90px 0 110px;transition:background .4s,color .4s}
+.band h2{text-align:center;font:600 clamp(36px,4.6vw,70px)/1 var(--H);letter-spacing:-.035em;text-transform:uppercase;margin-bottom:80px}
+.band .g{display:grid;grid-template-columns:1fr 2.4fr 1fr;gap:50px;align-items:start}
+.band nav button{display:block;font:400 19px/1.6 var(--N);text-align:left}
+.band nav button.on{text-decoration:underline;text-underline-offset:4px}
+.band nav button.on::before{content:"→ "}
+.band .p{font:400 clamp(24px,2.2vw,32px)/1.22 var(--N);letter-spacing:-.01em}
+.band .s{font:500 13px/1.6 var(--H)}
+.band .s b{display:block;margin-bottom:8px;font-weight:600;text-transform:uppercase}
+@media(max-width:900px){.semper .g,.band .g{grid-template-columns:1fr}.semper .body{margin-top:30px}.ring{width:200px}.tabs{grid-template-columns:repeat(2,1fr)}}
+
+.ok{padding-top:10px;padding-bottom:120px}
+.okg{display:grid;grid-template-columns:clamp(160px,24vw,390px) 1fr;gap:20px;border-top:1px solid #e3e3e3;padding-top:22px}
+.okg>small{font:400 19px var(--H);color:#8b8b8b}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 18px}
+.tg button{text-align:left}
+.tg .pf{aspect-ratio:1;overflow:hidden}
+.tg .pf svg{transition:transform .6s}
+.tg button:hover .pf svg{transform:scale(1.04)}
+.tg h3{font:500 18px var(--H);margin-top:18px;letter-spacing:-.005em}
+.tg p{font:400 18px/1.35 var(--H);color:#8b8b8b}
+.tg .ml{margin-top:16px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.okg{grid-template-columns:1fr}.tg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.tg{grid-template-columns:1fr}}
+/* FITXA — UMPG */
+.fitxa{position:fixed;inset:0;z-index:80;display:none;overflow:auto;background:#fff}
+.fitxa.on{display:block}
+.fitxa .x{position:fixed;top:18px;right:20px;background:#fff9f2;color:#000;padding:12px 18px;font:600 13px var(--H);text-transform:uppercase;z-index:3;border:1px solid #000}
+.fh{background:var(--fc);color:#fff9f2;position:relative;padding-top:150px}
+.fh .l1,.fh .l2,.fh .l3{position:absolute;left:0;right:0;height:1px;background:#fff9f2cc}
+.fh .l1{top:150px}.fh .l2{top:calc(150px + var(--nh))}.fh .l3{bottom:26px}
+.fh .g{display:grid;grid-template-columns:1fr 1fr;padding-bottom:26px}
+.fh h2{font:400 var(--nh)/1 var(--A);text-transform:uppercase;white-space:nowrap;padding-left:clamp(16px,4.6vw,72px);height:var(--nh);line-height:1.04;overflow:hidden}
+.fh .ph{grid-row:span 2;margin-right:clamp(0px,3.1vw,48px);aspect-ratio:1.52;overflow:hidden}
+.fh .ph .pf{height:100%}
+.fh .loc{align-self:end;padding:0 0 36px clamp(16px,4.6vw,72px);font:400 16px var(--N);text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.fh{--nh:clamp(80px,10vw,156px)}
+.cv{max-width:1440px;margin:0 auto;padding:70px clamp(16px,4.6vw,72px) 100px}
+.cv .q{font:italic 400 clamp(30px,3.4vw,54px)/1.08 var(--N);max-width:1000px;letter-spacing:-.01em}
+.cv .row{display:grid;grid-template-columns:clamp(160px,24vw,380px) 1fr;gap:20px;border-top:1px solid #000;padding:22px 0 34px;margin-top:40px}
+.cv .row h4{font:600 13px var(--H);text-transform:uppercase;letter-spacing:.06em}
+.cv .row p,.cv .row li{font:400 19px/1.45 var(--N);max-width:780px}
+.cv .row ul{list-style:none}
+.cv .row li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid #eee}
+.cv .row li b{font:600 14px var(--H)}
+.cv .sk{display:flex;flex-wrap:wrap;gap:8px}
+.cv .sk span{border:1px solid #000;padding:8px 14px;font:500 15px var(--H)}
+.cv .soc a{font:600 15px var(--H);text-transform:uppercase;margin-right:20px}
+.cv .nx{display:flex;justify-content:space-between;border-top:1px solid #000;padding-top:20px;margin-top:60px;font:600 15px var(--H);text-transform:uppercase}
+@media(max-width:900px){.fh{padding-top:90px;--nh:17vw}.fh .l1{top:90px}.fh .l2{top:calc(90px + var(--nh))}.fh .g{grid-template-columns:1fr}.fh .ph{grid-row:auto;margin:20px 16px 0}.fh .loc{padding-top:20px}.cv .row{grid-template-columns:1fr}}
+
+.swiss{padding-bottom:120px}
+.intro{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:26px;font:500 15px/1.4 var(--H)}
+.intro p{grid-column:4/span 3}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #f0442e;border-left:1px solid #f0442e}
+.grid>*{aspect-ratio:1;border-right:1px solid #f0442e;border-bottom:1px solid #f0442e;position:relative;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;overflow:hidden}
+.cell{transition:background .25s,color .25s}
+.cell:hover{background:var(--c);color:#fff}
+.cell .n{font:500 11px var(--H)}
+.cell b{display:block;font:700 clamp(15px,1.45vw,22px)/1.05 var(--H);letter-spacing:-.02em}
+.cell .s{display:block;font:400 13px/1.3 var(--H);max-height:0;overflow:hidden;transition:max-height .3s;margin-top:6px}
+.cell:hover .s{max-height:120px}
+.big{grid-column:span 2;grid-row:span 2}
+.big b{font-size:clamp(34px,4vw,64px);letter-spacing:-.045em}
+.kb{background:#000}.R{background:var(--r)}.Bl{background:var(--b)}
+.pt{padding:0}.pt i{position:absolute;width:20%;aspect-ratio:1}
+.pdf{background:#000;color:#fff}
+.txt{font:500 12px/1.35 var(--H)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.intro p{grid-column:1/-1}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}}
+.md{position:fixed;inset:0;z-index:80;background:#fff;display:none;overflow:auto}
+.md.on{display:block}
+.md .x{position:fixed;top:18px;right:20px;border:1px solid #000;padding:12px 18px;font:600 13px var(--H);text-transform:uppercase;background:#fff}
+.md .hd{background:var(--c);color:#fff;padding:120px 0 40px}
+.md .hd small{font:500 13px var(--H)}
+.md h2{font:500 clamp(60px,9vw,150px)/.86 var(--H);letter-spacing:-.06em;margin-top:20px}
+.md .bd{display:grid;grid-template-columns:repeat(6,1fr);border-left:1px solid #f0442e;margin-top:60px}
+.md .bd>div{grid-column:span 2;border-right:1px solid #f0442e;border-top:1px solid #f0442e;border-bottom:1px solid #f0442e;padding:16px;aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between}
+.md .bd span{font:500 12px var(--H)}
+.md .bd p{font:600 clamp(18px,1.6vw,24px)/1.15 var(--H);letter-spacing:-.02em}
+@media(max-width:800px){.md .bd>div{grid-column:span 3}}
+
+.crumb{font:400 17px var(--H);display:flex;gap:16px;padding-top:40px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0 90px}
+.feat article{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#ddd center/cover;cursor:pointer}
+.feat .hv{position:absolute;inset:0;background:linear-gradient(#0000 30%,#000c);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .35s}
+.feat article:hover .hv,.feat article:focus-within .hv{opacity:1}
+.feat .hv small{font:600 12px var(--M);letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+.feat .hv h3{font:700 24px/1.15 var(--L);margin:8px 0}
+.feat .hv p{font:400 15px/1.45 var(--M)}
+@media(hover:none){.feat .hv{opacity:1}}
+.lab{font:500 15px var(--H);text-transform:uppercase;border-top:1px solid #000;padding-top:14px;margin-bottom:18px}
+.nw{display:grid;grid-template-columns:220px 1fr;gap:30px;padding-bottom:120px}
+.cats b{display:block;font:600 18px var(--H);text-transform:uppercase;border-bottom:1px solid #eee;padding-bottom:16px;margin-bottom:18px}
+.cats button{display:block;font:500 18px var(--H);padding:9px 0;text-align:left}
+.cats button.on{text-decoration:underline;text-underline-offset:5px}
+.fbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:16px;gap:20px;flex-wrap:wrap;font:400 18px var(--H)}
+.fbar .f{display:flex;gap:34px}.fbar .f b{font-weight:600}
+.cnt{text-align:right;color:#777;font-size:17px;margin:22px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 36px}
+.cards .im{aspect-ratio:1.6;border-radius:20px;overflow:hidden;position:relative;background:#eee center/cover;transition:transform .4s}
+.cards article:hover .im{transform:scale(.98)}
+.pill{position:absolute;left:16px;border-radius:30px;font:600 13px var(--M);letter-spacing:.07em;padding:7px 14px;text-transform:uppercase}
+.pill.d{top:16px;background:#4d93a8;color:#fff}
+.pill.t{bottom:16px;background:#fff;color:#1c2c3a;font-size:12px;letter-spacing:.14em}
+.cards h3{font:700 clamp(21px,1.7vw,26px)/1.22 var(--L);color:var(--navy);margin-top:26px}
+.cards p{font:400 16.5px/1.6 var(--M);color:#444;margin-top:16px}
+.cards .rm{display:inline-block;margin-top:16px;font:500 14px var(--M);letter-spacing:.17em;color:var(--teal);text-transform:uppercase;text-decoration:none}
+@media(max-width:1000px){.nw{grid-template-columns:1fr}.cats{display:flex;gap:16px;overflow-x:auto}.cats b{display:none}.cards{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.fbar .f{gap:14px;font-size:15px}}
+.nd{position:fixed;inset:0;z-index:80;background:#fff;overflow:auto;display:none}
+.nd.on{display:block}
+.nd .x{position:fixed;top:18px;right:20px;border:1px solid #000;background:#fff;padding:12px 18px;font:600 13px var(--H);text-transform:uppercase;z-index:2}
+.nd .hero2{height:clamp(220px,32vw,460px);border-radius:16px 16px 0 0;background:#ddd center/cover;margin-top:80px;border-bottom:1px solid #000}
+.nd .g{display:grid;grid-template-columns:1fr 2.3fr;gap:40px;padding:44px 0 120px}
+.nd .g h2{font:400 25px/1.2 var(--H)}
+.nd .g .m{font:600 14px var(--H);margin-top:26px}
+.nd .g .m2{font:400 13px/1.5 var(--H);margin-top:26px}
+.nd .g h1{font:700 clamp(30px,3vw,46px)/1.15 var(--L);color:var(--navy);margin-bottom:24px}
+.nd .g p{font:400 clamp(18px,1.5vw,23px)/1.4 var(--H);max-width:900px}
+.nd .g p+p{margin-top:16px}
+.nd .nx{display:flex;justify-content:space-between;border-top:1px solid #000;padding-top:18px;margin-top:50px;font:600 15px var(--H);text-transform:uppercase}
+.nd .nx a{text-decoration:none}
+@media(max-width:800px){.nd .g{grid-template-columns:1fr}}
+.feat article,.cards article{cursor:pointer}
+
+.inf{padding-top:40px;padding-bottom:120px}
+.elm{height:clamp(160px,18vw,290px);border-radius:16px 16px 0 0;background:var(--sea) url(aerial_hero.jpg) center 60%/cover;border-bottom:1px solid #000}
+.ig{display:grid;grid-template-columns:1fr 2.3fr;gap:40px;padding-top:48px}
+.ig h1{font:400 25px var(--H)}
+.ig .m{font:600 14px var(--H);margin-top:28px}.ig .m2{font:400 13px/1.5 var(--H);margin-top:28px}
+.ig .d h2{font:400 25px var(--H);margin-bottom:10px}
+.ig .d p{font:400 clamp(19px,1.6vw,25px)/1.25 var(--H);max-width:1060px}
+.ig .d p+p{margin-top:12px}
+form.f{margin:80px auto 0;max-width:620px;border:1px solid #e6e6e6;border-radius:16px;padding:46px 40px 34px;font-family:var(--M)}
+form.f .k{font:500 12px var(--M);letter-spacing:.2em;color:var(--teal);text-transform:uppercase;display:flex;align-items:center;gap:14px}
+form.f .k::before{content:"";width:34px;height:1px;background:var(--teal)}
+form.f h3{font:700 30px var(--L);color:var(--navy);margin:12px 0 30px}
+form.f .r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.f label{display:block;font:600 11px var(--M);letter-spacing:.17em;text-transform:uppercase;color:#333;margin-top:22px}
+form.f label i{font-style:normal;color:var(--teal);letter-spacing:0;text-transform:none;font-weight:400;font-size:10px;margin-left:4px}
+form.f .h{font:400 12px var(--M);color:#555;margin-top:2px}
+form.f input,form.f select,form.f textarea{width:100%;border:0;border-bottom:1px solid #cfcfcf;padding:14px 0 8px;font:400 16px var(--M);background:none;outline:none;border-radius:0;-webkit-appearance:none;appearance:none}
+form.f input:focus,form.f select:focus,form.f textarea:focus{border-color:var(--teal)}
+form.f select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%233f8aa1' stroke-width='1.4'/%3E%3C/svg%3E") right center no-repeat}
+form.f textarea{min-height:200px;resize:vertical}
+form.f .c{font:400 12px var(--M);color:#555;margin-top:6px}
+form.f .ok{display:flex;gap:10px;font-size:13px;margin-top:22px;align-items:flex-start}
+form.f .ok input{width:18px;height:18px;-webkit-appearance:auto;appearance:auto;padding:0}
+form.f .send{margin-top:26px;background:var(--navy);color:#fff;padding:15px 26px;font:600 13px var(--M);letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:800px){.ig{grid-template-columns:1fr}form.f{padding:30px 20px}form.f .r{grid-template-columns:1fr}}
+
+.okg{display:grid;grid-template-columns:clamp(160px,24vw,390px) 1fr;gap:20px;border-top:1px solid #e3e3e3;padding-top:22px;margin-bottom:60px}
+.okg>small{font:400 19px var(--H);color:#8b8b8b}
+.ct{font:400 clamp(24px,2.4vw,38px)/1.35 var(--H);letter-spacing:-.02em}
+.ct a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 18px}
+.tg .pf{aspect-ratio:1;overflow:hidden}
+.tg h3{font:500 18px var(--H);margin-top:18px}
+.tg p{font:400 18px/1.35 var(--H);color:#8b8b8b}
+.tg .ml{margin-top:16px;text-decoration:underline;text-underline-offset:3px}
+.gs{background:linear-gradient(#fff8c9,#fffdf2 55%,#fff);text-align:center;padding:110px 20px 120px;margin-top:60px}
+.gs em{display:block;font:italic 400 30px/1.25 var(--N)}
+.gs a{font:400 30px var(--N);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;display:inline-block;margin-top:14px}
+.gs svg{width:130px;margin:60px auto}
+.gs .fl{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.gs .fl a{font-size:27px;margin:0}
+@media(max-width:900px){.okg{grid-template-columns:1fr}.tg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.tg{grid-template-columns:1fr}}
+
+.ag{background:#000;color:#fff;margin-top:-102px;padding:200px 0 110px}
+.ag h1{font:400 clamp(70px,10vw,170px)/.9 var(--N);letter-spacing:-.035em}
+.ag .lead{font:400 clamp(18px,1.5vw,22px)/1.4 var(--H);max-width:640px;margin-top:24px;color:#bbb}
+.mf{display:flex;gap:10px;flex-wrap:wrap;margin:60px 0 30px}
+.mf button{border:1px solid #555;padding:9px 16px;font:500 15px var(--H);transition:background .2s,color .2s}
+.mf button.on,.mf button:hover{background:#fff;color:#000;border-color:#fff}
+.mo{font:400 clamp(30px,3vw,44px) var(--N);margin:70px 0 0;padding-bottom:14px;border-bottom:1px solid #555}
+.rw{display:grid;grid-template-columns:130px 1.6fr 1fr 1fr 180px;gap:24px;align-items:center;padding:26px 14px;border-bottom:1px solid #333;transition:background .25s,color .25s}
+.rw:hover{background:#fff;color:#000}
+.rw .d b{display:block;font:400 64px/.9 var(--N);letter-spacing:-.03em}
+.rw .d span{font:400 15px var(--H)}
+.rw small{display:block;font:400 14px var(--H);opacity:.7}
+.rw h3{font:400 clamp(24px,2.2vw,34px)/1.1 var(--N);letter-spacing:-.02em}
+.rw .pl{font:400 16px/1.3 var(--H)}
+.rw .gc{justify-self:end;font:500 13px var(--H);text-decoration:none;border:1px solid currentColor;padding:8px 12px;white-space:nowrap}
+.empty{padding:40px 0;color:#999;font:400 18px var(--H)}
+@media(max-width:900px){.rw{grid-template-columns:90px 1fr;gap:10px 18px}.rw .d{grid-row:span 3}.rw .d b{font-size:46px}.rw .gc{justify-self:start}}
+
+.mmp{background:#000;color:#fff;margin-top:-102px;padding:180px 0 110px}
+.mmp .t{display:flex;justify-content:space-between;align-items:flex-end;font:700 clamp(60px,9vw,150px)/.85 var(--H);letter-spacing:-.05em}
+.mmp .t small{font:500 16px var(--H);letter-spacing:0;color:#888}
+.ft{display:flex;gap:24px;margin:40px 0 30px;font:500 17px var(--H);border-bottom:1px solid #333;padding-bottom:16px}
+.ft button{color:#777}.ft button.on{color:#fff}
+.gl2{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.gl2 figure{cursor:pointer}
+.gl2 .im{aspect-ratio:4/5;background:#222 center/cover;position:relative;transition:transform .4s}
+.gl2 figure:hover .im{transform:scale(.97)}
+.gl2 .pl{position:absolute;left:12px;top:12px;background:#fff;color:#000;font:600 11px var(--H);padding:4px 8px;text-transform:uppercase}
+.gl2 figcaption{color:#8a8a8a;font:500 15.5px/1.25 var(--H);margin-top:14px}
+.gl2 figcaption b{color:#fff;display:block;font-weight:600}
+@media(max-width:1000px){.gl2{grid-template-columns:repeat(2,1fr)}}
+.lbx{position:fixed;inset:0;background:#000e;z-index:90;display:none;place-items:center;padding:40px}
+.lbx.on{display:grid}
+.lbx img{max-height:80vh;max-width:90vw}
+.lbx p{color:#fff;font:500 16px var(--H);margin-top:14px;text-align:center}
+.lbx .x{position:absolute;top:20px;right:24px;color:#fff;font:600 14px var(--H);text-transform:uppercase}
+.lbx .a{position:absolute;top:50%;color:#fff;font-size:50px}.lbx .pv{left:20px}.lbx .nx{right:20px}
+
+#bench{background:#fff}
+#bench{--g:#36AE29;--r:#B21401;--b:#5271FF;--y:#FFB54A;--k:#000}
+#bench *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+#bench{scroll-behavior:smooth}
+#bench{background:#fff;color:#000;font:16px/1.5 'Inter Tight',Helvetica,Arial,sans-serif;overflow-x:clip}
+#bench a{color:inherit}
+#bench img{display:block;max-width:100%}
+#bench .in{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+#bench .top{display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:1px solid #000;gap:16px}
+#bench .lg{display:flex;align-items:center;gap:10px;text-decoration:none}
+#bench .logo{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:38px}
+#bench .logo i{aspect-ratio:1;display:grid;place-items:center;color:#fff;font:700 9px Unbounded;font-style:normal}
+#bench .logo i:nth-child(1){background:var(--g)}
+#bench .logo i:nth-child(2){background:var(--r)}
+#bench .logo i:nth-child(3){background:var(--b)}
+#bench .logo i:nth-child(4){background:var(--y)}
+#bench .lg b{font:700 12px/1.05 Unbounded;text-transform:uppercase}
+#bench .go{display:inline-flex;gap:10px;align-items:center;background:#000;color:#fff;text-decoration:none;padding:12px 18px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.02em}
+#bench .go:hover{background:var(--b)}
+#bench h1{font:900 clamp(48px,10.5vw,170px)/.86 Unbounded;letter-spacing:-.04em;text-transform:uppercase;margin:70px 0 30px}
+#bench .lead{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid #000;padding-top:20px}
+#bench .lead p{font-size:clamp(19px,1.7vw,24px);line-height:1.3}
+#bench .lead small{font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+#bench .pal{display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px;border:1px solid #000}
+#bench .pal div{aspect-ratio:1.6;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-size:12px;font-weight:600;border-right:1px solid #000}
+#bench .pal div:last-child{border:0}
+#bench .pal span{font-family:Unbounded;font-size:clamp(12px,1.2vw,16px)}
+#bench .mq{overflow:hidden;border-bottom:1px solid #000;margin-top:50px;border-top:1px solid #000}
+#bench .mq div{display:flex;white-space:nowrap;font-size:clamp(28px,4.5vw,66px);font-weight:400;letter-spacing:-.02em;padding:4px 0}
+#bench .mq span{animation:m 50s linear infinite;padding-right:.3em}
+@keyframes m{to{transform:translateX(-100%)}}
+#bench .idx{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid #000;margin:50px 0 0}
+#bench .idx a{aspect-ratio:1;border-right:1px solid #000;border-bottom:1px solid #000;padding:16px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:background .2s,color .2s}
+#bench .idx a:nth-child(-n+4){border-top:1px solid #000}
+#bench .idx a:hover{background:var(--c);color:#fff}
+#bench .idx b{font-size:clamp(17px,1.8vw,26px);line-height:1.05;font-weight:600}
+#bench .idx small{font-size:13px}
+#bench .idx .n{font:700 13px Unbounded}
+#bench .ref{padding:90px 0 40px}
+#bench .rh{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;border-top:1px solid #000;padding-top:14px;margin-bottom:34px}
+#bench .rh .n{grid-column:span 1;width:56px;aspect-ratio:1;background:var(--c);color:#fff;font:700 18px Unbounded;display:grid;place-items:center}
+#bench .rh h2{grid-column:span 7;font-size:clamp(34px,4.6vw,72px);line-height:.95;font-weight:600;letter-spacing:-.03em}
+#bench .rh .l{grid-column:span 4;font-size:14px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#bench .rh .l a{text-decoration:underline;text-underline-offset:3px}
+#bench .rb{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+#bench .tx{grid-column:2/span 4}
+#bench .tx h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:10px}
+#bench .tx li{list-style:none;font-size:18px;line-height:1.35;padding:10px 0;border-top:1px solid #0002}
+#bench .dev{margin-top:20px;border:1px solid #000;padding:14px 16px;font-size:14px}
+#bench .dev b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;color:var(--c)}
+#bench .gal{grid-column:6/span 7;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+#bench .gal figure.w{grid-column:span 2}
+#bench .gal img{width:100%;border:1px solid #0002}
+#bench .gal figcaption{font-size:12px;margin-top:6px;color:#555}
+#bench .cta{background:#000;color:#fff;margin-top:80px}
+#bench .cta .in{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-top:80px;padding-bottom:80px}
+#bench .cta h2{font:900 clamp(40px,7vw,110px)/.9 Unbounded;text-transform:uppercase;letter-spacing:-.03em}
+#bench .cta .go{background:#fff;color:#000}
+#bench .pat{height:28px;background:linear-gradient(90deg,var(--b) 0 14px,#fff 14px 32px,var(--y) 32px 46px,#fff 46px 64px) 0 0/64px 14px repeat-x,linear-gradient(90deg,#fff 0 16px,var(--g) 16px 30px,#fff 30px 48px,var(--r) 48px 62px,#fff 62px) 0 14px/64px 14px repeat-x}
+@media(max-width:900px){#bench .idx{grid-template-columns:repeat(2,1fr)}
+#bench .idx a:nth-child(-n+4){border-top:0}
+#bench .idx a:nth-child(-n+2){border-top:1px solid #000}
+#bench .rh>*,#bench .tx,#bench .gal{grid-column:1/-1!important}
+#bench .lead{grid-template-columns:1fr}
+#bench .pal{grid-template-columns:repeat(2,1fr)}
+#bench .pal div{border-bottom:1px solid #000}
+}
+@media(max-width:520px){#bench .gal{grid-template-columns:1fr}
+#bench .gal figure.w{grid-column:auto}
+}
+
+.view[hidden],#bench[hidden],[hidden]{display:none!important}
+/* ---- MÒBIL ---- */
+#bench .mq span{flex:none}
+@media(max-width:700px){
+ .bm{left:10px;right:auto;bottom:10px;padding:7px 9px;font-size:10px;opacity:.85}
+ footer .top{flex-direction:column;gap:14px}
+ footer .top p[style]{text-align:left!important}
+ footer .gl{margin:60px 0 70px}
+ footer .bot{grid-template-columns:1fr 1fr;gap:18px 14px;font-size:14px}
+ footer .bot>span:nth-child(3){grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px}
+ footer .bot a{margin:0}
+ .tg{grid-template-columns:repeat(2,1fr)!important;gap:30px 12px!important}
+ .tg h3{font-size:15px!important;margin-top:10px!important}
+ .tg p{font-size:13px!important}
+ .tg .ml{font-size:12px!important;word-break:break-all}
+ .mmp .t{flex-direction:column;align-items:flex-start;gap:8px}
+ .gl2{gap:16px!important}
+ .cats{flex-wrap:wrap;gap:6px 14px!important}
+ .cats button{padding:4px 0!important;font-size:15px!important}
+ .fbar .f{flex-wrap:wrap}
+ .map{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border-radius:14px}
+ .map svg{width:900px!important;max-width:none}
+ .zoom{display:none}
+ .pop{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:12px;width:auto!important}
+ .mfoot{font-size:13px}
+ .leg button{font-size:13px;padding:4px 12px 4px 4px}
+ .hero .tag{margin-left:4vw}
+ .mq{padding:50px 0}
+ .tso h2,.b27 h2{margin-bottom:30px}
+ .ph-head h1{font-size:clamp(52px,16vw,90px)}
+ .facts div{grid-template-columns:80px 1fr}.facts dt{font-size:34px}
+ .tabs button{font-size:26px}
+ .band{padding:60px 0 70px}.band h2{margin-bottom:40px;font-size:32px}
+ .grid .big b{font-size:28px}
+ .cv .row li{grid-template-columns:80px 1fr}
+ #bench .rh .n{width:44px;font-size:15px}
+ #bench h1{margin-top:40px}
+ #bench .tx li{font-size:16px}
+}
+@media(max-width:700px){
+ .nav .ic>svg,.nav .ic>a{display:none}
+ .nav .ic{gap:16px}
+ .nav .lg b{font-size:12px}
+ .nav .lg .logo{width:38px;font-size:38px}
+ .nav .in{gap:12px}
+}
+
+</style>
+</head>
+<body class="home">
+<div id="bench" hidden>
+
+<header class="in top">
+ <a class="lg" href="#"><span class="logo"><i>A</i><i>P</i><i>L'</i><i>E</i></span><b>Alternativa<br>per l'Escala</b></a>
+ <a class="go" href="#inici">Veure la web →</a>
+</header>
+<section class="in">
+ <h1>Bench<br>marking<br>web</h1>
+ <div class="lead"><small>Document per al programador<br>Novembre 2026</small><p>Referents per a la nova web d'Alternativa per l'Escala, apartat per apartat: d'on surt cada idea, què n'agafem i com s'aplica a la nostra identitat. La maqueta navegable és en una pàgina a part.</p></div>
+ <div class="pal">
+  <div style="background:var(--g)">Bright Fern<span>#36AE29</span></div>
+  <div style="background:var(--r)">Brick Ember<span>#B21401</span></div>
+  <div style="background:var(--b)">Electric Sapphire<span>#5271FF</span></div>
+  <div style="background:var(--y);color:#000">Sunflower Gold<span>#FFB54A</span></div>
+  <div style="background:#000">Black<span>#000000</span></div>
+ </div>
+ <p style="margin-top:14px;font-size:14px">Fons blanc · Català / Castellà · 100% responsive · Tipografies de marca: Mattone (títols) i Ortica (text)</p>
+</section>
+<div class="mq" aria-hidden="true"><div><span>PORTADA | CURSOR | MENÚ | BARRIS | ACTES | MULTIMÈDIA | QUI SOM | EQUIP | PROPOSTES | NOTÍCIES | INFORMA | CONTACTE | </span><span>PORTADA | CURSOR | MENÚ | BARRIS | ACTES | MULTIMÈDIA | QUI SOM | EQUIP | PROPOSTES | NOTÍCIES | INFORMA | CONTACTE | </span></div></div>
+<nav class="in"><div class="idx" id="idx"></div></nav>
+<main class="in" id="refs"></main>
+<section class="cta"><div class="in"><h2>Veure<br>la web</h2><a class="go" href="#inici">Obrir la maqueta →</a></div></section>
+<div class="pat"></div>
+
+
+</div>
+<div class="view" data-v="inici">
+
+
+<header class="hero" id="top">
+ <p class="tag" data-i="h1">Units pel canvi.</p>
+ <h1><span id="ht">Alternativa</span></h1>
+</header>
+
+<section class="mq" aria-label="Canvi, progrés, eficiència, civisme" id="mq"></section>
+
+<section class="barris" id="barris"><div class="in">
+ <div class="bh"><h2><span data-i="b0">Som la veu</span><br><em data-i="b1">dels barris.</em></h2><p data-i="b2">Mapa interactiu de l'Escala per meses electorals — clica un número per conèixer la persona que dona la cara per cada zona.</p></div>
+ <div class="map" id="map">
+  <svg viewBox="0 0 1982 1305" id="msvg" role="img" aria-label="Mapa de l'Escala per zones"></svg>
+  <div class="zoom"><button aria-label="Apropar">+</button><button aria-label="Allunyar">−</button></div>
+  <div class="pop" id="pop"></div>
+ </div>
+ <div class="mfoot"><span><i></i><span data-i="b3">Clica els números</span><span class="sw"> · llisca el mapa ↔</span></span><span><b>5</b> <span data-i="b4">meses electorals</span> · base: mapa oficial de l'Escala-Empúries · límits i persones provisionals</span></div>
+ <div class="leg" id="leg"></div>
+</div></section>
+
+<section class="tso" id="actes"><div class="in">
+ <h2 data-i="e0">Pròxims actes</h2>
+ <div class="ev" id="ev"></div>
+ <div class="tbar"><a href="#agenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="e1">Veure el calendari complet</span></a>
+  <div class="arr"><button id="ep" aria-label="Anterior">‹</button><button id="en" aria-label="Següent">›</button></div></div>
+</div></section>
+
+<section class="b27" id="mm"><div class="in">
+ <h2><a href="#multimedia" style="text-decoration:none">Multimèdia</a></h2>
+ <div class="car" id="car"></div>
+ <div class="cbar"><a href="#multimedia" style="margin-right:auto;font:600 17px var(--H);text-decoration:none;align-self:center" data-i="mm2">Veure tota la galeria →</a><button id="cp" aria-label="Anterior">‹</button><button id="cn" aria-label="Següent">›</button></div>
+</div></section>
+
+
+
+
+</div>
+<div class="view" data-v="qui-som">
+
+<section class="semper"><div class="in g">
+ <div>
+  <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="c" d="M150 150m-112 0a112 112 0 1 1 224 0a112 112 0 1 1-224 0"/></defs><text><textPath href="#c">Alternativa · per l'Escala · Alternativa · per l'Escala ·</textPath></text><g transform="translate(118 118)"><rect width="31" height="31" fill="#36AE29"/><rect x="33" width="31" height="31" fill="#B21401"/><rect y="33" width="31" height="31" fill="#5271FF"/><rect x="33" y="33" width="31" height="31" fill="#FFB54A"/></g></svg>
+  <dl class="facts"><div><dt>2019</dt><dd data-i="f1">Fundació del grup municipal</dd></div><div><dt>2</dt><dd data-i="f2">Regidories a l'Ajuntament</dd></div><div><dt>2027</dt><dd data-i="f3">Eva M. Trias, alcaldable</dd></div></dl>
+ </div>
+ <div>
+  <h1 data-i="a0">Un poble <span>que escolta, que es mou i que mira</span> al futur</h1>
+  <div class="body"><p data-i="a1">Alternativa per l'Escala és un projecte polític municipal, transversal i obert. Neix de la voluntat de sumar tota la ciutadania entorn d'un canvi positiu per a l'Escala.</p><p data-i="a2">Som veïns i veïnes de tots els barris. Volem un poble on totes les veus siguin escoltades i representades, viu tot l'any, amb habitatge digne i futur per al jovent.</p></div>
+ </div>
+</div></section>
+<section class="wd" id="wd">
+ <div class="tabs" id="wn"></div>
+ <div class="band" id="band"><div class="in">
+  <h2 data-i="w0">El que defensem</h2>
+  <div class="g"><nav id="wl"></nav><p class="p" id="wp"></p><div class="s" id="ws"></div></div>
+ </div></div>
+</section>
+
+
+
+</div>
+<div class="view" data-v="equip">
+
+<section class="in ph-head"><h1 data-i="t0">Equip</h1><p data-i="t1">Les persones de la candidatura d'Alternativa per l'Escala, encapçalada per Eva M. Trias. Clica una foto per obrir la fitxa de cada persona.</p></section>
+<section class="in ok"><div class="okg"><small data-i="t2">Persones</small><div class="tg" id="tg"></div></div></section>
+<div class="fitxa" id="fitxa" role="dialog" aria-modal="true"></div>
+
+
+
+</div>
+<div class="view" data-v="propostes">
+
+<section class="in ph-head"><h1 data-i="p0">Propostes</h1></section>
+<section class="in swiss">
+ <div class="intro"><p data-i="p1">Cada tema, la nostra posició. Passa per sobre d'un quadrat per veure'n el resum i clica'l per llegir totes les propostes.</p></div>
+ <div class="grid" id="grid"></div>
+</section>
+<div class="md" id="md" role="dialog" aria-modal="true"></div>
+
+
+
+</div>
+<div class="view" data-v="noticies">
+
+<section class="in"><div class="crumb"><span>Inici</span><span>›</span><span data-i="w0">Notícies</span></div></section>
+<section class="in ph-head" style="padding-top:20px"><h1 data-i="w0">Notícies</h1></section>
+<section class="in"><p class="lab" data-i="w1">Destacades</p><div class="feat" id="feat"></div></section>
+<section class="in nw">
+ <aside class="cats" id="cats"></aside>
+ <div>
+  <div class="fbar"><div class="f"><b data-i="w2">FILTRAR:</b><span>Barri ⌄</span><span>Tema ⌄</span><span>Data ⌄</span></div><div><span style="color:#555" data-i="w3">Ordenar per:</span> <span data-i="w4">Més recents ⌄</span></div></div>
+  <div class="cnt" id="cnt"></div>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+<div class="nd" id="nd" role="dialog" aria-modal="true"></div>
+
+
+
+</div>
+<div class="view" data-v="informa">
+
+<section class="in inf">
+ <div class="elm"></div>
+ <div class="ig">
+  <div><h1>Informa</h1><p class="m">2026 →</p><p class="m2" data-i="i9">Bústia veïnal<br>Resposta en 7 dies</p></div>
+  <div class="d"><h2>Informa</h2><p data-i="i0">Aquesta pàgina és la teva línia directa amb nosaltres. Si veus una incidència al teu carrer, tens una queixa o una idea per millorar el teu barri, explica-ho aquí.</p><p data-i="i1">Llegim tots els missatges, els fem arribar a la persona referent del teu barri i et responem.</p></div>
+ </div>
+ <form class="f" id="form">
+  <span class="k" data-i="f0">Envia un avís</span><h3 data-i="f1">Escriu-nos</h3>
+  <label>Nom <i>(obligatori)</i></label>
+  <div class="r"><div><span class="h">Nom</span><input required aria-label="Nom"></div><div><span class="h">Cognoms</span><input aria-label="Cognoms"></div></div>
+  <div class="r"><div><label>Correu <i>(obligatori)</i></label><input type="email" required></div><div><label>Telèfon</label><input type="tel"></div></div>
+  <label>Tipus d'avís <i>(obligatori)</i></label><div class="h">Tria una opció</div>
+  <select><option>Incidència al carrer</option><option>Queixa</option><option>Proposta</option><option>Premsa</option><option>Altres</option></select>
+  <label>Barri / mesa</label><select><option>1 · Nucli antic</option><option>2 · Eixample</option><option>3 · Pedró-Empúries</option><option>4 · Muntanya Blanca-Jubilats</option><option>5 · Riells-Montgó</option></select>
+  <label>Assumpte <i>(obligatori)</i></label><div class="h">De què es tracta?</div><input required>
+  <label>Missatge <i>(obligatori)</i></label><div class="h">El teu missatge a Alternativa</div>
+  <textarea maxlength="600" id="ta" required></textarea><div class="c" id="tc">0 de 600 caràcters</div>
+  <label>Foto <i>(opcional)</i></label><input type="file" accept="image/*" style="font-size:14px">
+  <div class="ok"><input type="checkbox" required id="pp"><label for="pp" style="all:unset;font-size:13px">He llegit i accepto la <u>política de privacitat</u></label></div>
+  <button class="send" id="send">Enviar</button>
+ </form>
+</section>
+
+
+
+</div>
+<div class="view" data-v="contacte">
+
+<section class="in ph-head"><h1 data-i="c0">Contacte</h1></section>
+<section class="in">
+ <div class="okg"><small data-i="c1">General</small><p class="ct"><a href="#">info@alternativaperlescala.cat</a><br>+34 611 601 820<br>Avinguda de Montgó, 260 · 17130 l'Escala</p></div>
+ <div class="okg"><small data-i="c2">Premsa</small><p class="ct"><a href="#">info@alternativaperlescala.cat</a></p></div>
+ <div class="okg"><small data-i="c3">Persones</small><div class="tg" id="sg"></div></div>
+</section>
+<section class="gs">
+ <em data-i="o0">Per a dubtes, col·laboracions<br>o simplement per dir hola</em>
+ <a href="#">info@alternativaperlescala.cat</a>
+ <svg viewBox="0 0 160 150" role="img" aria-label="Telèfon antic blau"><ellipse cx="80" cy="140" rx="62" ry="6" fill="#0002"/><path d="M14 46c0-20 30-32 66-32s66 12 66 32v8c0 6-4 9-10 9h-22c-6 0-9-4-9-9v-7c-8-3-16-4-25-4s-17 1-25 4v7c0 5-3 9-9 9H24c-6 0-10-3-10-9z" fill="#2c49c9"/><path d="M38 66h84l16 62c1 6-3 10-9 10H31c-6 0-10-4-9-10z" fill="#5271FF"/><path d="M38 66h84l3 10H35z" fill="#3a5be6"/><circle cx="80" cy="102" r="25" fill="#e8edff"/><g fill="#2c49c9"><circle cx="80" cy="85" r="4"/><circle cx="93" cy="90" r="4"/><circle cx="97" cy="103" r="4"/><circle cx="90" cy="116" r="4"/><circle cx="70" cy="116" r="4"/><circle cx="63" cy="103" r="4"/><circle cx="67" cy="90" r="4"/></g><circle cx="80" cy="102" r="7" fill="#fff"/></svg>
+ <em data-i="o1">Segueix-nos</em>
+ <div class="fl"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a><a href="#">WhatsApp</a></div>
+</section>
+
+
+
+</div>
+<div class="view" data-v="agenda">
+
+<section class="ag"><div class="in">
+ <h1 data-i="g0">Agenda</h1>
+ <p class="lead" data-i="g1">Tots els actes d'Alternativa per l'Escala: assemblees, passejades pels barris, xerrades i festes. Afegeix-los al teu calendari amb un clic.</p>
+ <div class="mf" id="mf"></div>
+ <div id="agl"></div>
+</div></section>
+
+
+
+</div>
+<div class="view" data-v="multimedia">
+
+<section class="mmp"><div class="in">
+ <div class="t"><span>Multimèdia</span><small id="mc"></small></div>
+ <div class="ft" id="ft"></div>
+ <div class="gl2" id="gl2"></div>
+</div></section>
+<div class="lbx" id="lb"><button class="x" id="lx">Tancar ✕</button><button class="a pv" id="lp" aria-label="Anterior">‹</button><div><img id="li" alt=""><p id="lt"></p></div><button class="a nx" id="ln" aria-label="Següent">›</button></div>
+
+
+
+</div>
+
+<script>
+window.ES={};
+/* Compartit: menú, footer, cursor, idioma i dades d'exemple */
+window.A=(()=>{
+const C={g:'#36AE29',r:'#B21401',b:'#5271FF',y:'#FFB54A'};const cl=[C.g,C.r,C.b,C.y];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pf(c,s=0){const c2=cl[(cl.indexOf(c)+1+s)%4];return `<div class="pf"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto d'exemple"><rect width="400" height="400" fill="${c}"/><rect x="${250-s*20}" width="150" height="150" fill="${c2}" opacity=".9"/><circle cx="200" cy="165" r="64" fill="#fff" opacity=".9"/><path d="M76 400c8-90 58-130 124-130s116 40 124 130z" fill="#fff" opacity=".9"/></svg></div>`}
+const LOGO='<span class="logo"><i>A</i><i>P</i><i>L\'</i><i>E</i></span>';
+/* equip (exemple) */
+const T=[
+{id:"eva-trias",n:"Eva M. Trias",r:"Cap de llista · Alcaldable 2027",o:"Empresària turística",c:C.b,z:1,b:"",sk:["Gestió d'empreses","Comerç i pimes","Associacionisme","Recursos humans"],
+ pol:[["2027","Candidata a l'alcaldia de l'Escala"],["","Regidora a l'Ajuntament de l'Escala"],["2019","Fundadora i portaveu del grup municipal Alternativa per l'Escala"],["2016 — 2018","Presidenta de la FAPAC Girona"],["2007 — 2016","Fundadora i presidenta de l'Associació de Comerciants i Pimes de Sant Narcís (Girona)"]],
+ lab:[["2016 — avui","Gerent del Càmping Illa Mateua, l'Escala"],["17 anys","Empresària i assessora d'imatge"]],
+ form:[["","Grau superior d'Assessora d'imatge"],["","Estudis en Gestió d'Empresa: laboral, fiscal i comptable"],["","Titulada en Transport Internacional"],["","Postgrau en Recursos Humans (en curs)"]]},
+{id:"mireia-monterde",n:"Mireia Monterde",r:"Candidatura",o:"Educadora artística",c:C.r,z:2,b:"",sk:["Educació artística","Comunicació","Dinamització"],
+ pol:[["","Regidora a l'Ajuntament de l'Escala"]],lab:[["","Educadora artística a escoles, escoles bressol i instituts"],["","Coordinadora d'animació i activitats del Càmping Illa Mateua"]],form:[["","Llicenciada en Art Dramàtic (RESAD, Madrid)"]]},
+{id:"laura-barragan",n:"Laura Barragan",r:"Candidatura",o:"Psicòloga",c:C.g,z:3},
+{id:"jose-fernando-martinez",n:"Jose Fernando Martinez",r:"Candidatura",o:"Director d'empresa de seguretat",c:C.y,z:4},
+{id:"josep-maria-pages",n:"Josep Maria Pagés",r:"Candidatura",o:"Empresari",c:C.b,z:5},
+{id:"marti-guillem",n:"Martí Guillem",r:"Candidatura",o:"Empresari",c:C.r},
+{id:"maria-angels-olmedo",n:"Maria Ángels Olmedo",r:"Candidatura",o:"Assessora política",c:C.g},
+{id:"nuri-deusedes",n:"Nuri Deusedes",r:"Candidatura",o:"Comunicació i màrqueting digital",c:C.y},
+{id:"lluis-pages",n:"Lluís Pagés",r:"Candidatura",o:"Estudiant",c:C.b},
+{id:"jonathan-aguilera",n:"Jonathan Aguilera",r:"Candidatura",o:"Coordinador d'esports",c:C.r},
+{id:"jorge-enrique-castro",n:"Jorge Enrique Castro",r:"Candidatura",o:"Cap de manteniment",c:C.g},
+{id:"silvia-casademont",n:"Silvia Casademont",r:"Candidatura",o:"Gestora comptable",c:C.y},
+{id:"pedro-indias",n:"Pedro Indias",r:"Candidatura",o:"Empresari de construcció",c:C.b},
+{id:"raul-loza",n:"Raul Loza",r:"Candidatura",o:"Manteniment de centre esportiu",c:C.r},
+{id:"leonor-cortes",n:"Leonor Cortés",r:"Candidatura",o:"Jubilada",c:C.g},
+{id:"noelia-varo",n:"Noelia Varo",r:"Candidatura",o:"Autònoma auxiliar de veterinària",c:C.y},
+{id:"josep-brugues",n:"Josep Brugués",r:"Candidatura",o:"Pescador jubilat",c:C.b},
+{id:"robert-bosch",n:"Robert Bosch",r:"Candidatura",o:"Advocat",c:C.r}];
+T.forEach(t=>{t.e=t.e||"info@alternativaperlescala.cat";t.t=t.t||"+34 611 601 820";t.sk=t.sk||[]});
+const NAV=[["#qui-som","Qui som","Quiénes somos"],["#equip","Equip","Equipo"],["#propostes","Propostes","Propuestas"],["#barris","Barris","Barrios"],["#agenda","Agenda","Agenda"],["#noticies","Notícies","Noticias"],["#informa","Informa","Informa"],["#contacte","Contacte","Contacto"]];
+const page=location.pathname.split('/').pop()||'web.html';
+function chrome(){
+ const nav=document.createElement('nav');nav.className='nav';nav.id='nav';
+ nav.innerHTML=`<div class="in"><a class="lg" href="#inici">${LOGO}<b>Alternativa<br>per l'Escala</b></a><ul>${NAV.map((x,i)=>`<li><a href="${x[0]}" data-n="${i}" >${x[1]}</a></li>`).join('')}</ul>
+ <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2a1c" stroke-width="1.5" aria-label="Cercar"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><a href="#agenda" aria-label="Agenda"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2a1c" stroke-width="1.5"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a><div class="lang"><button class="on" data-l="ca">CA</button><span>·</span><button data-l="es">ES</button></div><button class="burger" id="bg">Menú</button></div></div>`;
+ document.body.prepend(nav);
+ const m=document.createElement('div');m.className='mnav';m.id='mnav';
+ m.innerHTML=`<button id="mx" style="align-self:flex-end;font-weight:600;text-transform:uppercase;margin-bottom:20px">Tancar ✕</button>`+NAV.map((x,i)=>`<a href="${x[0]}" data-n="${i}">${x[1]}</a>`).join('');
+ document.body.append(m);
+ const f=document.createElement('footer');
+ f.innerHTML=`<div class="in"><div class="top"><p>Contacte<br><a href="#contacte">info@alternativaperlescala.cat</a></p><p style="text-align:right">Informa<br><a href="#informa">Bústia veïnal →</a></p></div>
+ <div class="gl">${LOGO}<b>Alternativa<br>per l'Escala</b></div>
+ <div class="bot"><span>Avinguda de Montgó, 260<br>17130 l'Escala</span><span>+34 611<br>601 820</span><span><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a><a href="#">WhatsApp</a></span><span><a href="#">Avís legal</a><br><a href="#">Privacitat i cookies</a></span><span>© 2026 Alternativa<br>per l'Escala</span><span>Disseny: Andrés<br>Desenvolupament: —</span></div></div>`;
+ document.body.append(f);
+ const cur=document.createElement('div');cur.id='cur';document.body.append(cur);
+ const bm=document.createElement('a');bm.className='bm';bm.href='#benchmarking';bm.textContent='← Benchmarking';document.body.append(bm);
+ addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+ document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.mk,.z,.im,.pf,.cell,input,select,textarea')));
+ document.getElementById('bg').onclick=()=>m.classList.add('on');document.getElementById('mx').onclick=()=>m.classList.remove('on');
+ m.querySelectorAll('a').forEach(a=>a.onclick=()=>m.classList.remove('on'));
+ /* idioma */
+ const ES=window.ES||{};const CA={};
+ document.querySelectorAll('[data-i]').forEach(e=>CA[e.dataset.i]??=e.innerHTML);
+ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{const L=b.dataset.l;document.querySelectorAll('.lang button').forEach(x=>x.classList.toggle('on',x.dataset.l===L));document.documentElement.lang=L;
+  document.querySelectorAll('[data-n]').forEach(a=>a.textContent=NAV[+a.dataset.n][L==='es'?2:1]);
+  document.querySelectorAll('[data-i]').forEach(e=>{const d=L==='es'?ES:CA;if(e.dataset.i in d)e.innerHTML=d[e.dataset.i]})});
+}
+return {C,cl,pf,T,LOGO,chrome,esc};
+})();
+
+</script>
+<script>
+A.chrome();
+
+{
+const $=id=>document.getElementById(id),{C,pf,T}=A;
+/* títol a amplada completa */
+const h1=document.querySelector('.hero h1'),ht=$('ht');
+function fit(){h1.style.fontSize='100px';h1.style.fontSize=(100*innerWidth*.96/ht.getBoundingClientRect().width)+'px'}
+fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+
+/* paraules */
+const W=[["CANVI","PROGRÉS","EFICIÈNCIA","CIVISME","FUTUR"],["IL·LUSIÓ","COMUNITAT","TRANSPARÈNCIA","PROXIMITAT"],["COMPROMÍS","CONVIVÈNCIA","SOSTENIBILITAT","RESPECTE"],["PARTICIPACIÓ","IGUALTAT","PERSPECTIVA","BARRIS","UNIÓ"]];
+const one=w=>`<span>${w.map(x=>`<em>${x}</em><b>|</b>`).join('')}</span>`;
+$('mq').innerHTML=W.map(w=>`<div class="row">${one(w)}${one(w)}${one(w)}</div>`).join('');
+
+/* mapa: base del mapa oficial de l'Escala-Empúries */
+const Z=[
+{n:1,t:"Nucli antic",d:"M640 440 L1000 420 L1060 700 L860 760 L700 700 L620 600 Z",x:830,y:560},
+{n:2,t:"Eixample",d:"M700 700 L860 760 L1060 700 L1140 760 L1180 900 L1150 1250 L800 1150 L720 900 Z",x:950,y:960},
+{n:3,t:"Pedró-Empúries",d:"M0 0 L640 0 L640 440 L620 600 L700 700 L720 900 L800 1150 L0 1150 Z",x:330,y:500},
+{n:4,t:"Muntanya Blanca-Jubilats",d:"M1140 760 L1300 740 L1480 800 L1560 900 L1400 1250 L1150 1250 L1180 900 Z",x:1330,y:1010},
+{n:5,t:"Riells-Montgó",d:"M1060 300 L1982 300 L1982 900 L1560 900 L1480 800 L1300 740 L1140 760 L1060 700 Z",x:1520,y:600}];
+const cz=[C.r,C.b,C.y,C.g,'#e08a00'];
+Z.forEach((z,i)=>{z.c=cz[i];z.p=T.find(t=>t.z===z.n)});
+$('msvg').innerHTML=`<defs><mask id="urb" maskUnits="userSpaceOnUse" x="0" y="0" width="1982" height="1305"><image href="mapa_urba.png" width="1982" height="1305"/></mask></defs>
+<image href="mapa_base.png" width="1982" height="1305"/>
+<g mask="url(#urb)">${Z.map((z,i)=>`<path class="z" data-z="${i}" d="${z.d}" fill="${z.c}"/>`).join('')}</g>
+<text x="1150" y="160" font-family="Montserrat" font-size="26" letter-spacing="12" fill="#8fa6ba">GOLF DE ROSES</text><text x="1330" y="230" font-family="Montserrat" font-size="18" letter-spacing="6" fill="#8fa6ba">MAR MEDITERRANI</text>
+${Z.map((z,i)=>`<g class="mk" data-z="${i}" tabindex="0"><rect class="f" x="${z.x-48}" y="${z.y-48}" width="96" height="96" fill="${z.c}" stroke="#fff" stroke-width="7" filter="drop-shadow(0 6px 10px rgba(0,0,0,.25))"/><text x="${z.x}" y="${z.y+16}" text-anchor="middle">${z.n}</text><text class="lb" x="${z.x}" y="${z.y+90}" text-anchor="middle">${z.t.toUpperCase()}</text></g>`).join('')}`;
+const mp=$('map');const cen=()=>{if(mp.scrollWidth>mp.clientWidth)mp.scrollLeft=(mp.scrollWidth-mp.clientWidth)*.45};addEventListener('hashchange',()=>setTimeout(cen,50));setTimeout(cen,50);
+$('leg').innerHTML=Z.map((z,i)=>`<button data-z="${i}" style="--c:${z.c}"><i>${z.n}</i>${z.t}</button>`).join('');
+function pop(i){const z=Z[i],p=$('pop'),m=$('map').getBoundingClientRect(),s=m.width/1982,t=z.p;
+ document.querySelectorAll('.z').forEach(e=>e.classList.toggle('sel',+e.dataset.z===i));
+ document.querySelectorAll('#leg button').forEach(e=>e.classList.toggle('on',+e.dataset.z===i));
+ p.innerHTML=`<button class="x" aria-label="Tancar">×</button>${pf(z.c,i%3)}<div><small>Mesa ${z.n} · ${z.t}</small><h3>${t.n}</h3><q>${t.o}</q><a href="#${t.id}">Veure la fitxa →</a></div>`;
+ let x=z.x*s+50,y=z.y*s-200;if(x+320>m.width)x=z.x*s-360;y=Math.max(12,Math.min(y,m.height-500));
+ p.style.left=x+'px';p.style.top=y+'px';p.classList.add('on');
+ p.querySelector('.x').onclick=()=>{p.classList.remove('on');document.querySelectorAll('.z,.leg button').forEach(e=>e.classList.remove('sel','on'))}}
+document.querySelectorAll('[data-z]').forEach(e=>{e.addEventListener('click',()=>pop(+e.dataset.z));e.addEventListener('keydown',k=>{if(k.key==='Enter')pop(+e.dataset.z)})});
+
+/* actes */
+const E=[["Assemblea","Assemblea oberta","Dij","26 nov","19:30h"],["Barris","Passejada per Riells","Dis","28 nov","11:00h"],["Programa","Presentació del programa","Diu","29 nov","18:00h"],["Xerrada","Habitatge: què podem fer?","Dim","2 des","19:00h"],["Barris","Cafè amb veïns a Empúries","Dij","3 des","10:00h"],["Festa","Sopar popular","Div","4 des","21:00h"],["Joves","Assemblea de joves","Dis","5 des","17:00h"]];
+const gcal=e=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e[1]+" — Alternativa per l'Escala")}&location=${encodeURIComponent("l'Escala")}`;
+$('ev').innerHTML=E.map(e=>`<article><div><small>${e[0]}</small><h3>${e[1]}</h3><a class="gc" href="${gcal(e)}" target="_blank" rel="noopener">+ Google Calendar</a></div><div class="dt"><span>${e[2]}<br>${e[3]}</span><span>${e[4]}</span></div></article>`).join('');
+const ev=$('ev');$('en').onclick=()=>ev.scrollBy({left:ev.clientWidth/2,behavior:'smooth'});$('ep').onclick=()=>ev.scrollBy({left:-ev.clientWidth/2,behavior:'smooth'});
+
+/* multimèdia */
+const MM=[["stop","Campanya STOP","Els cartells ja són als carrers."],["bus","Marquesines","La nova identitat arriba al poble."],["tote","Som Alternativa","Bosses i xapes per sumar-s'hi."],["mugs","Assemblea oberta","Més de 200 veïns i veïnes."],["phone","Instagram","Cada setmana, un barri."],["sticker","Adhesius","Repartim la marca pels barris."],["folders","Programa","Carpetes per a la presentació."],["wrist","Voluntariat","Polseres per a l'equip."]];
+$('car').innerHTML=MM.map(m=>`<figure><div class="im" style="background-image:url(${m[0]}.jpg)"></div><figcaption><b>${m[1]}</b>${m[2]}</figcaption></figure>`).join('');
+const car=$('car');$('cn').onclick=()=>car.scrollBy({left:car.clientWidth/2,behavior:'smooth'});$('cp').onclick=()=>car.scrollBy({left:-car.clientWidth/2,behavior:'smooth'});
+
+Object.assign(window.ES,{h1:"Unidos por el cambio.",b0:"Somos la voz",b1:"de los barrios.",b2:"Mapa interactivo de l'Escala por mesas electorales — pulsa un número para conocer a la persona que da la cara por cada zona.",b3:"Pulsa los números",b4:"mesas electorales",e0:"Próximos actos",e1:"Ver el calendario completo",mm2:"Ver toda la galería →"});
+
+const nav=$('nav'),hero=$('top');const sc=()=>nav.classList.toggle('on',hero.getBoundingClientRect().bottom<100);addEventListener('scroll',sc,{passive:true});sc();
+}
+
+
+{
+const $=id=>document.getElementById(id),{C}=A;
+const WV=[{t:"Missió",bg:C.y,fg:"#000",p:"Posem les persones de l'Escala al centre de cada decisió. Escoltem tots els barris i convertim les seves necessitats en polítiques concretes, amb transparència i rendició de comptes.",s:["Escoltar els barris","Propostes concretes","Rendició de comptes","Gestió transparent"]},
+{t:"Visió",bg:C.g,fg:"#fff",p:"Un poble viu tot l'any, sostenible i amb oportunitats: on el jovent s'hi pugui quedar, la gent gran estigui acompanyada i el turisme sumi en lloc de restar.",s:["Poble viu tot l'any","Habitatge digne","Turisme sostenible","Futur per al jovent"]},
+{t:"Valors",bg:C.b,fg:"#fff",p:"Proximitat, transparència, transversalitat, il·lusió i compromís. Una manera de fer política propera, de barri i oberta a tothom.",s:["Proximitat","Transparència","Transversalitat","Il·lusió","Compromís"]},
+{t:"Història",bg:C.r,fg:"#fff",p:"Alternativa neix el maig del 2019 arran del canvi social que estem vivint: calia renovar, aportar aire nou i que tothom pogués fer sentir la seva veu. Som un grup transversal, de persones amb ideologies i opinions diverses, unides per una mateixa motivació: treballar pel nostre poble.",s:["Fundació · 2019","Regidories · 2023","Municipals · 2027"]}];
+const TC=[["#000",C.y],["#fff",C.g],[C.y,C.r],["#fff",C.b]];
+WV.forEach((w,i)=>{w.bg=TC[i][1];w.fg=TC[i][0]==="#000"?"#000":"#fff";w.tc=TC[i][0]});
+function wv(i){const w=WV[i],s=$('band');s.style.background=w.bg;s.style.color=w.fg;$('wp').textContent=w.p;
+ $('ws').innerHTML=`<b>${w.t}</b>`+w.s.map(x=>`<div>${x}</div>`).join('');
+ $('wn').innerHTML=WV.map((x,j)=>`<button class="${j===i?'on':''}" data-w="${j}" style="background:${x.bg};color:${x.tc}"><small>${String(j+1).padStart(2,'0')}</small>${x.t}</button>`).join('');
+ $('wl').innerHTML=WV.map((x,j)=>`<button class="${j===i?'on':''}" data-w="${j}">${x.t}</button>`).join('');
+ document.querySelectorAll('#wd [data-w]').forEach(b=>b.onclick=()=>wv(+b.dataset.w))}
+wv(0);
+Object.assign(window.ES,{a0:"Un pueblo <span>que escucha, que se mueve y que mira</span> al futuro",a1:"Alternativa per l'Escala es un proyecto político municipal, transversal y abierto. Nace de la voluntad de sumar a toda la ciudadanía en torno a un cambio positivo para l'Escala.",a2:"Somos vecinos y vecinas de todos los barrios. Queremos un pueblo donde todas las voces sean escuchadas y representadas, vivo todo el año, con vivienda digna y futuro para los jóvenes.",w0:"Lo que defendemos",f1:"Fundación del grupo municipal",f2:"Concejalías en el Ayuntamiento",f3:"Eva M. Trias, candidata a la alcaldía"});
+
+}
+
+
+{
+const $=id=>document.getElementById(id),{T,pf,C}=A;
+$('tg').innerHTML=T.map((t,i)=>`<button data-f="${i}">${pf(t.c,i%3)}<h3>${t.n}</h3><p>${t.o}</p><p>${t.r}</p></button>`).join('');
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{location.hash=T[+b.dataset.f].id});
+function open(i){const t=T[i],f=$('fitxa'),nx=T[(i+1)%T.length];
+ f.style.setProperty('--fc',t.c===C.y?'#e39a2d':t.c);
+ f.innerHTML=`<button class="x" id="fx">Tancar ✕</button>
+ <div class="fh"><span class="l1"></span><span class="l2"></span><span class="l3"></span><div class="g"><h2>${t.id==='eva-trias'?'Eva Trias':t.n.split(' ')[0]}</h2><div class="ph">${pf(t.c===C.b?C.y:C.b,i%3)}</div><p class="loc"><svg width="12" height="16" viewBox="0 0 12 16" fill="#fff9f2"><path d="M6 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.2A2.2 2.2 0 1 1 6 3.8a2.2 2.2 0 0 1 0 4.4z"/></svg>${t.o} · ${t.r}</p></div></div>
+ <div class="cv">
+  ${t.q?`<p class="q">«${t.q}»</p>`:`<p class="q" style="opacity:.35">Frase pendent de definir</p>`}
+  <div class="row"><h4>Qui sóc</h4><p>${t.n} · ${t.o}.${t.bio?' '+t.bio:' <span style="opacity:.5">Presentació pendent de completar.</span>'}</p></div>
+  ${[["Trajectòria política",t.pol],["Experiència laboral",t.lab],["Formació",t.form]].map(([h,l])=>`<div class="row"><h4>${h}</h4>${l&&l.length?`<ul>${l.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`:'<p style="opacity:.5">Pendent de completar.</p>'}</div>`).join('')}
+  <div class="row"><h4>Habilitats</h4>${t.sk.length?`<div class="sk">${t.sk.map(s=>`<span>${s}</span>`).join('')}</div>`:'<p style="opacity:.5">Pendent de completar.</p>'}</div>
+  <div class="row"><h4>Contacte i xarxes</h4><p><a href="#">${t.e}</a><br>${t.t}</p><p class="soc" style="margin-top:14px"><a href="#">Instagram ↗</a><a href="#">LinkedIn ↗</a><a href="#">X ↗</a></p></div>
+  <div class="nx"><a href="#" id="fb">← Tot l'equip</a><a href="#${nx.id}">${nx.n} →</a></div>
+ </div>`;
+ f.classList.add('on');f.scrollTop=0;document.body.style.overflow='hidden';
+ const close=e=>{e&&e.preventDefault();f.classList.remove('on');document.body.style.overflow='';location.hash='equip'};
+ $('fx').onclick=close;$('fb').onclick=close;}
+function route(){const i=T.findIndex(t=>'#'+t.id===location.hash);if(i>-1)open(i);else{$('fitxa').classList.remove('on');document.body.style.overflow=''}}
+addEventListener('hashchange',route);route();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fitxa').classList.contains('on')){location.hash='equip'}});
+Object.assign(window.ES,{t0:"Equipo",t1:"Las personas que hacen Alternativa per l'Escala. Pulsa una foto para abrir la ficha de cada persona.",t2:"Personas"});
+
+}
+
+
+{
+const $=id=>document.getElementById(id),{cl,C}=A;
+const P=[["Habitatge","Parc públic de lloguer i límit als pisos turístics.",["Crear un parc públic de lloguer assequible.","Limitar les noves llicències de pis turístic.","Ajuts al lloguer per a menors de 35 anys."]],["Turisme sostenible","Un model que reparteixi beneficis tot l'any.",["Desestacionalitzar amb cultura i esport.","Taxa turística reinvertida al poble.","Gestió de la capacitat a les platges."]],["Medi ambient i mar","Protegir la costa, les platges i Empúries.",["Pla de protecció del litoral.","Més punts de reciclatge.","Recuperar les dunes de la platja."]],["Joventut","Espais, oci i feina perquè el jovent es quedi.",["Casal de joves obert tot l'any.","Borsa de feina local.","Oci nocturn segur."]],["Mobilitat","Carril bici, aparcaments dissuasius i bus urbà.",["Carril bici fins a Empúries.","Bus urbà entre barris.","Aparcaments a l'entrada del poble."]],["Cultura","Programació estable tot l'any.",["Agenda cultural d'hivern.","Suport a les entitats.","Recuperar espais per a la cultura."]],["Gent gran","Serveis de proximitat i acompanyament.",["Atenció domiciliària.","Activitats als barris.","Bancs i ombres als carrers."]],["Comerç local","Pla de dinamització del centre.",["Campanyes de compra local.","Mercat setmanal renovat.","Ajuts a comerços nous."]],["Participació","Pressupostos participatius per barris.",["Pressupostos participatius.","Assemblees de barri.","Bústia veïnal Informa."]],["Educació","Escoles bressol i formació.",["Més places d'escola bressol.","Formació professional lligada al poble.","Camins escolars segurs."]],["Esport","Instal·lacions obertes i esport de base.",["Pistes obertes als barris.","Suport als clubs.","Esport per a la gent gran."]],["Civisme i seguretat","Policia de proximitat i carrers ben il·luminats.",["Agents de barri.","Millor enllumenat.","Campanyes de civisme."]]];
+let g='';const pc=[C.g,C.r,C.b,C.y];
+const cell=(i,big)=>{const p=P[i];return `<button class="cell${big?' big':''}" data-p="${i}" style="--c:${pc[i%4]}"><span class="n">${String(i+1).padStart(2,'0')} / ${P.length}</span><span><b>${p[0]}</b><span class="s">${p[1]}</span></span>${big?'<span class="n">Llegir propostes →</span>':''}</button>`};
+const pat=k=>`<div class="pt">${[0,1,2,3].map(j=>`<i style="background:${cl[(j+k)%4]};left:${[10,55,32,72][j]}%;top:${[12,28,60,70][j]}%"></i>`).join('')}</div>`;
+g+=cell(0,1)+cell(1)+`<div class="kb"></div>`+cell(2)+cell(3)+pat(1)+cell(4)+`<div class="txt">Alternativa<br>per l'Escala<br><br>Programa<br>2027</div>`+
+ cell(5)+`<div class="R"></div>`+cell(6)+`<button class="cell big pdf" style="--c:${C.b}"><span class="n">PDF · 2027</span><b>Programa electoral</b><span class="n">Descarregar ↓</span></button>`+cell(7)+pat(3)+
+ cell(8)+cell(9)+`<div class="kb"></div>`+cell(10)+`<div class="Bl"></div>`+cell(11)+pat(2)+`<div></div>`;
+$('grid').innerHTML=g;
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const i=+b.dataset.p,p=P[i],m=$('md');m.style.setProperty('--c',pc[i%4]);
+ m.innerHTML=`<button class="x" id="mx2">Tancar ✕</button><div class="hd"><div class="in"><small>${String(i+1).padStart(2,'0')} / ${P.length} · Propostes</small><h2>${p[0]}</h2><p style="font:400 22px var(--H);margin-top:24px;max-width:700px">${p[1]}</p></div></div><div class="in"><div class="bd">${p[2].map((x,j)=>`<div><span>${i+1}.${j+1}</span><p>${x}</p></div>`).join('')}</div></div>`;
+ m.classList.add('on');document.body.style.overflow='hidden';$('mx2').onclick=()=>{m.classList.remove('on');document.body.style.overflow=''}});
+Object.assign(window.ES,{p0:"Propuestas",p1:"Cada tema, nuestra posición. Pasa por encima de un cuadrado para ver el resumen y púlsalo para leer todas las propuestas."});
+
+}
+
+
+{
+const $=id=>document.getElementById(id);
+const N=[["9 jul 2026","Nota de premsa","Proposem un pla d'habitatge per al jovent","Alternativa presenta un parc públic de lloguer assequible per a menors de 35 anys.","stop"],["6 jul 2026","Crònica","Més de 200 veïns a l'assemblea oberta","Una tarda per escoltar propostes de tots els barris de l'Escala.","tote"],["29 jun 2026","Nota de premsa","Mobilitat: un carril bici fins a Empúries","Proposem una connexió segura entre el centre i les ruïnes.","bus"],["22 jun 2026","Acte","Presentem l'equip de barris","Cinc meses, cinc persones referents i una sola manera de fer.","mugs"],["15 jun 2026","Crònica","Una tarda escoltant Riells i Montgó","Recollim les demandes dels veïns i veïnes de la zona.","phone2"],["8 jun 2026","Opinió","Turisme sí, però amb seny","El nostre model de turisme sostenible, explicat.","sticker"],["1 jun 2026","Acte","Neteja popular de la platja","Matí de voluntariat a la platja de Riells.","wrist"],["25 mai 2026","Nota de premsa","Presentem la nova identitat","Alternativa estrena imatge per a les municipals.","folders"],["18 mai 2026","Barris","Cafè amb veïns al Nucli antic","Primera trobada als carrers del centre.","phone"]];
+$('feat').innerHTML=N.slice(0,4).map((n,i)=>`<article tabindex="0" data-n="${i}" style="background-image:url(${n[4]}.jpg)"><div class="hv"><small>${n[0]} · ${n[1]}</small><h3>${n[2]}</h3><p>${n[3]}</p></div></article>`).join('');
+const cats=[["Totes",""],["Notes de premsa","Nota de premsa"],["Cròniques","Crònica"],["Actes","Acte"],["Barris","Barris"],["Opinió","Opinió"]];
+$('cats').innerHTML='<b>Categories</b>'+cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${i}">${c[0]}</button>`).join('');
+function rn(i){const f=cats[i][1],l=N.filter(n=>!f||n[1]===f);$('cnt').textContent=l.length+' notícies';
+ $('cards').innerHTML=l.length?l.map(n=>`<article data-n="${N.indexOf(n)}"><div class="im" style="background-image:url(${n[4]}.jpg)"><span class="pill d">${n[0]}</span><span class="pill t">${n[1]}</span></div><h3>${n[2]}</h3><p>${n[3]}</p><a class="rm" href="#n${N.indexOf(n)}">Llegeix-ne més →</a></article>`).join(''):'<p>Encara no hi ha notícies en aquesta categoria.</p>'}
+document.querySelectorAll('#cats button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cats button').forEach(x=>x.classList.toggle('on',x===b));rn(+b.dataset.c)});rn(0);
+document.addEventListener('click',e=>{const a=e.target.closest('#feat [data-n],#cards [data-n]');if(a&&!e.target.closest('a')){location.hash='n'+a.dataset.n}});
+function nd(){const m=location.hash.match(/^#n(\d+)$/),d=$('nd');if(!m||!N[+m[1]]){d.classList.remove('on');document.body.style.overflow='';return}
+ const i=+m[1],n=N[i],nx=N[(i+1)%N.length];
+ d.innerHTML=`<button class="x" id="ndx">Tancar ✕</button><div class="in"><div class="hero2" style="background-image:url(${n[4]}.jpg)"></div><div class="g"><div><h2>${n[1]}</h2><p class="m">${n[0]} →</p><p class="m2">Text: Alternativa per l'Escala<br>Fotografia: Alternativa</p></div><div><h1>${n[2]}</h1><p>${n[3]}</p><p>Text d'exemple de la notícia completa. Aquí aniria el cos de l'article, amb diversos paràgrafs que expliquin la proposta, l'acte o la crònica, i les declaracions de les persones de l'equip.</p><p>Segon paràgraf d'exemple. Les notícies es pugen des del gestor de continguts i poden incloure fotos, vídeos i enllaços.</p><div class="nx"><a href="#noticies">← Totes les notícies</a><a href="#n${N.indexOf(nx)}">${nx[2]} →</a></div></div></div></div>`;
+ d.classList.add('on');d.scrollTop=0;document.body.style.overflow='hidden';$('ndx').onclick=()=>{location.hash='noticies'}}
+addEventListener('hashchange',nd);nd();
+Object.assign(window.ES,{w0:"Noticias",w1:"Destacadas",w2:"FILTRAR:",w3:"Ordenar por:",w4:"Más recientes ⌄"});
+
+}
+
+
+{
+const $=id=>document.getElementById(id);
+$('ta').oninput=e=>$('tc').textContent=e.target.value.length+' de 600 caràcters';
+$('form').onsubmit=e=>{e.preventDefault();$('send').textContent='✓ Enviat (demo)'};
+Object.assign(window.ES,{i9:"Buzón vecinal<br>Respuesta en 7 días",i0:"Esta página es tu línea directa con nosotros. Si ves una incidencia en tu calle, tienes una queja o una idea para mejorar tu barrio, cuéntalo aquí.",i1:"Leemos todos los mensajes, los hacemos llegar a la persona referente de tu barrio y te respondemos.",f0:"Envía un aviso",f1:"Escríbenos"});
+
+}
+
+
+{
+const {pf,C}=A;
+document.getElementById('sg').innerHTML=[["Andrés","Cap de comunicació · perfil 360: xarxes, disseny, vídeo i web",C.b],["Nuri Deusedes","Comunicació i màrqueting digital",C.y]].map((s,i)=>`<div>${pf(s[2],i)}<h3>${s[0]}</h3><p>${s[1]}</p><p class="ml">info@alternativaperlescala.cat</p><p>+34 611 601 820</p></div>`).join('');
+Object.assign(window.ES,{c0:"Contacto",c1:"General",c2:"Prensa",c3:"Personas",o0:"Para dudas, colaboraciones<br>o simplemente para decir hola",o1:"Síguenos"});
+
+}
+
+
+{
+const $=id=>document.getElementById(id);
+const AG=[["2026-11-26","Assemblea","Assemblea oberta","Casal de Cultura","19:30"],["2026-11-28","Barris","Passejada per Riells","Plaça de Riells","11:00"],["2026-11-29","Programa","Presentació del programa","Teatre Mar i Cel","18:00"],["2026-12-02","Xerrada","Habitatge: què podem fer?","Biblioteca","19:00"],["2026-12-03","Barris","Cafè amb veïns a Empúries","Bar del Pedró","10:00"],["2026-12-04","Festa","Sopar popular","Pavelló","21:00"],["2026-12-05","Joves","Assemblea de joves","Casal de Joves","17:00"],["2026-12-12","Barris","Passejada per l'Eixample","Plaça de les Escoles","11:00"],["2026-12-17","Xerrada","Turisme sostenible","Casal de Cultura","19:00"],["2027-01-09","Assemblea","Assemblea de gener","Casal de Cultura","19:30"],["2027-01-16","Barris","Cafè amb veïns a Muntanya Blanca","Casal de Jubilats","10:00"]];
+const MES=["Gener","Febrer","Març","Abril","Maig","Juny","Juliol","Agost","Setembre","Octubre","Novembre","Desembre"],DS=["Diu","Dil","Dim","Dic","Dij","Div","Dis"];
+const cats=["Tots",...new Set(AG.map(a=>a[1]))];let cur="Tots";
+const gcal=a=>{const d=a[0].replace(/-/g,''),t=a[4].replace(':','')+'00';return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(a[2]+" — Alternativa per l'Escala")}&dates=${d}T${t}/${d}T${t}&location=${encodeURIComponent(a[3]+", l'Escala")}`};
+function draw(){$('mf').innerHTML=cats.map(c=>`<button class="${c===cur?'on':''}">${c}</button>`).join('');
+ $('mf').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.textContent;draw()});
+ const l=AG.filter(a=>cur==="Tots"||a[1]===cur);let h='',m='';
+ l.forEach(a=>{const d=new Date(a[0]+'T12:00');const k=MES[d.getMonth()]+' '+d.getFullYear();if(k!==m){h+=`<h2 class="mo">${k}</h2>`;m=k}
+  h+=`<article class="rw"><div class="d"><b>${d.getDate()}</b><span>${DS[d.getDay()]} · ${a[4]}h</span></div><div><small>${a[1]}</small><h3>${a[2]}</h3></div><p class="pl">${a[3]}<br>l'Escala</p><p class="pl">Obert a tothom</p><a class="gc" href="${gcal(a)}" target="_blank" rel="noopener">+ Google Calendar</a></article>`});
+ $('agl').innerHTML=h||'<p class="empty">No hi ha actes en aquesta categoria.</p>'}
+draw();
+Object.assign(window.ES,{g0:"Agenda",g1:"Todos los actos de Alternativa per l'Escala: asambleas, paseos por los barrios, charlas y fiestas. Añádelos a tu calendario con un clic."});
+
+}
+
+
+{
+const $=id=>document.getElementById(id);
+const G=[["stop","Foto","Campanya STOP","Els cartells ja són als carrers."],["bus","Foto","Marquesines","La nova identitat arriba al poble."],["tote","Foto","Som Alternativa","Bosses i xapes per sumar-s'hi."],["mugs","Vídeo","Assemblea oberta","Més de 200 veïns i veïnes."],["phone","Xarxes","Instagram","Cada setmana, un barri."],["sticker","Foto","Adhesius","Repartim la marca pels barris."],["folders","Foto","Programa","Carpetes per a la presentació."],["wrist","Vídeo","Voluntariat","Polseres per a l'equip."],["phone2","Xarxes","Campanya a xarxes","Segueix-nos."],["aerial","Vídeo","L'Escala des de l'aire","Vídeo de presentació."],["aerial","Foto","Units pel canvi","Imatge de campanya."]];
+const F=["Tot","Foto","Vídeo","Xarxes"];let f="Tot",L=[],k=0;
+function draw(){L=G.filter(g=>f==="Tot"||g[1]===f);$('mc').textContent=L.length+' elements';
+ $('ft').innerHTML=F.map(x=>`<button class="${x===f?'on':''}">${x}</button>`).join('');
+ $('ft').querySelectorAll('button').forEach(b=>b.onclick=()=>{f=b.textContent;draw()});
+ $('gl2').innerHTML=L.map((g,i)=>`<figure data-k="${i}"><div class="im" style="background-image:url(${g[0]}.jpg)"><span class="pl">${g[1]}</span></div><figcaption><b>${g[2]}</b>${g[3]}</figcaption></figure>`).join('');
+ $('gl2').querySelectorAll('figure').forEach(e=>e.onclick=()=>op(+e.dataset.k))}
+function op(i){k=(i+L.length)%L.length;$('li').src=''+L[k][0]+'.jpg';$('lt').textContent=L[k][2]+' — '+L[k][3];$('lb').classList.add('on')}
+$('lx').onclick=()=>$('lb').classList.remove('on');$('lp').onclick=()=>op(k-1);$('ln').onclick=()=>op(k+1);
+addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')$('lb').classList.remove('on');if(e.key==='ArrowLeft')op(k-1);if(e.key==='ArrowRight')op(k+1)});
+draw();
+
+}
+
+
+
+{
+const $=id=>document.getElementById(id);
+const C={g:'#36AE29',r:'#B21401',b:'#5271FF',y:'#FFB54A',k:'#000'};
+const S=[
+{t:"Portada",c:C.b,pg:"#inici",links:["https://enroute.cc/"],img:[["aerial","Proposta: paisatge de l'Escala"],["fjord","Fjord"],["enroute","enroute"]],
+ q:["Foto de paisatge de l'Escala a pantalla completa (la dels ocells era només un exemple de fons).","«Alternativa» en blanc, enorme, ocupant tota l'amplada a baix, com FJORD o enroute.","A sobre, el claim «Units pel canvi.» en serif petita. Sense logo ni cap altre text."],
+ dev:"La foto de la maqueta NO és definitiva: s'ha de substituir per una foto pròpia del partit (en alta resolució). El títol s'ajusta a l'amplada de la pantalla. El menú no apareix fins que es fa scroll."},
+{t:"Cursor quadrat",c:C.g,pg:"#inici",links:["https://nebelstudio.it/en/"],img:[["dot","Cursor punt"],["method","Efecte lupa"]],
+ q:["El cursor és un quadrat petit, picada d'ull al mòdul quadrat del logo.","En passar per sobre d'enllaços, botons o imatges creix i fa d'efecte lupa, sempre quadrat."],
+ dev:"Cursor amb JS + mix-blend-mode. Es desactiva en pantalles tàctils."},
+{t:"Menú",c:C.r,pg:"#inici",links:["https://nuahair.com/","https://pes.eu/"],img:[["nua","Nua Hair"]],
+ q:["Com Nua Hair: logo a l'esquerra seguit de les categories: Qui som · Equip · Propostes · Barris · Agenda · Notícies · Informa · Contacte.","A la dreta: cercador, agenda i CA · ES.","A la home apareix en fer scroll; a la resta de pàgines és fix."],
+ dev:"Al mòbil, menú hamburguesa a pantalla completa."},
+{t:"Paraules en moviment",c:C.y,pg:"#inici",links:["https://avellanastudio.com/"],img:[["marquee","Avellana Studio"]],
+ q:["Quatre files de paraules ben espaiades i separades per barres: CANVI | PROGRÉS | EFICIÈNCIA | CIVISME | FUTUR | IL·LUSIÓ | CONVIVÈNCIA | BARRIS | UNIÓ…","Les files es mouen en sentits alterns, a ritmes diferents."],
+ dev:"Marquee amb CSS, sense llibreries."},
+{t:"Som la veu dels barris",c:C.r,pg:"#barris",links:["https://esn-group.eu/delegations/"],img:[["mapa","Mapa base per inspirar la forma del poble"],["map","ESN — Where we are represented"]],
+ q:["Mapa dibuixat de l'Escala, amb la forma del poble, dividit per meses electorals: 1. Nucli antic · 2. Eixample · 3. Pedró-Empúries · 4. Muntanya Blanca-Jubilats · 5. Riells-Montgó.","Cada zona porta un quadrat numerat. En clicar-lo s'obre la fitxa de la persona referent de la zona (com ESN), amb enllaç a la seva fitxa completa."],
+ dev:"Mapa en SVG propi. Els límits de cada mesa s'han de traçar amb les dades reals."},
+{t:"Pròxims actes",c:C.g,pg:"#agenda",links:["https://www.tso.ca/"],img:[["tso","TSO — Upcoming Concerts"]],
+ q:["Fons negre, títol en serif i columnes separades per línies fines.","En passar el ratolí per sobre d'un acte, el fons passa a blanc i la lletra a negre.","Botó «+ Google Calendar» a cada acte.","Pàgina Agenda completa: actes agrupats per mesos, filtres per tipus i la mateixa inversió blanc/negre en passar el ratolí."],
+ dev:"Enllaç calendar.google.com/render?action=TEMPLATE i descàrrega .ics."},
+{t:"Multimèdia",c:C.k,pg:"#multimedia",links:["https://27-b.com/"],img:[["b27","27b — News"]],
+ q:["Títol «Multimèdia» en gran.","Carrusel de fotos mitjanes amb títol i text breu a sota, i fletxes per avançar.","Pàgina Multimèdia completa: graella fosca amb filtres (fotos, vídeos, xarxes) i visor a pantalla completa."],
+ dev:"Carrusel amb scroll-snap; lliscament amb el dit al mòbil."},
+{t:"Footer",c:C.k,pg:"#inici",links:[],img:[["tas","The Architect Show"]],
+ q:["Com The Architect Show: fons negre, contacte a dalt i el logo real de quatre quadrats en gran.","Fila inferior: adreça, telèfon, xarxes, legals, copyright i crèdits."],
+ dev:"El mateix footer a totes les pàgines."},
+{t:"Qui som",c:C.b,pg:"#qui-som",links:["https://sempersemper.studio/studio","https://www.wedge.work/about"],img:[["semper","Semper Semper"],["semper2","Semper Semper — text"],["stand","What we stand for"],["wedge","Wedge"]],
+ q:["Capçalera fosca amb degradat, text en cercle girant amb el logo i titular gran a la dreta (Semper Semper).","Blocs de color «El que defensem» i, a sota, banda de color que canvia en triar Missió, Visió, Valors o Història (Wedge)."],
+ dev:""},
+{t:"Equip",c:C.y,pg:"#equip",links:["https://oker.com/contact/","https://www.umusicpub.com/es"],img:[["oker","Oker — graella de persones"],["rosalia","UMPG — fitxa"]],
+ q:["Pàgina sencera amb la graella de totes les persones (Oker): foto quadrada, nom, càrrec, correu i telèfon.","En clicar una foto s'obre la fitxa (UMPG): nom gegant entre línies, fons de color, foto gran a la dreta i barri a baix.","A sota de la fitxa: frase, qui sóc, trajectòria política, experiència laboral, formació, habilitats i xarxes."],
+ dev:"Cada fitxa té URL pròpia (equip.html#nom) i s'edita des del CMS."},
+{t:"Propostes",c:C.b,pg:"#propostes",links:["https://pes.eu/"],img:[["helmhaus","Helmhaus Zürich"],["redsq","Cartell de quadrats"],["british","British Library Sounds"],["pattern","Patró de marca"]],
+ q:["Retícula de quadrats perfectes amb línies vermelles fines, com els cartells suïssos.","Un quadrat per tema; en passar el ratolí es pinta del color de marca i mostra el resum.","En clicar s'obre el tema amb les seves propostes, també en retícula. Cel·les negres, de color i del patró per donar ritme."],
+ dev:"CSS Grid amb aspect-ratio:1. 6 columnes a escriptori, 3 a tauleta i 2 al mòbil."},
+{t:"Notícies",c:C.r,pg:"#noticies",links:["https://esn-group.eu/","https://avellanastudio.com/projects/","https://wowconcept.com/"],img:[["esn","ESN — targetes"],["avellana","Avellana — destacades"],["wow","WOW — filtres"]],
+ q:["A dalt, quatre notícies destacades en fotos verticals (Avellana) que mostren la informació en passar el ratolí.","Categories a l'esquerra i barra de filtres (WOW).","Targetes com ESN: foto amb cantonades arrodonides, data i tipus en etiquetes, titular en serif, resum i «Llegeix-ne més →».","Notícia oberta amb l'estructura de Restaurant Elm: imatge ampla, tipus i data a l'esquerra i titular i text a la dreta."],
+ dev:"Al mòbil la informació de les destacades es veu sempre."},
+{t:"Informa",c:C.g,pg:"#informa",links:["https://esn-group.eu/contact/"],img:[["elm","Restaurant Elm — capçalera"],["esnform","ESN — formulari"]],
+ q:["Capçalera amb imatge ampla i, a sota, títol a l'esquerra i descripció a la dreta.","Formulari net: nom, correu, telèfon, tipus d'avís, barri o mesa, assumpte, missatge i foto."],
+ dev:"Enviament a un correu del partit; protecció antispam."},
+{t:"Contacte",c:C.y,pg:"#contacte",links:["https://oker.com/contact/","https://www.goodside.studio/contact"],img:[["oker","Oker"],["goodside","Goodside"]],
+ q:["Dades generals i de premsa en gran, i l'staff en graella (community manager, disseny, premsa).","Bloc final centrat com Goodside, amb el telèfon blau antic."],
+ dev:""},
+{t:"Notes tècniques i legals",c:C.k,pg:"",links:[],img:[],
+ q:["Responsive: el cursor es desactiva al tàctil; mapa i carrusels funcionen amb el dit.","Bilingüe català / castellà, amb URL per idioma.","CMS per pujar notícies, actes, fitxes i propostes.","Legal: cookies, privacitat (RGPD), avís legal i acceptació als formularis.","Accessibilitat: contrast, mides llegibles, textos alternatius i navegació amb teclat.","Tipografies de marca: Mattone (títols) i Ortica (text); a la maqueta s'han substituït per tipografies de Google."],
+ dev:"Pendent: transparència, participa, kit de premsa, transicions i pàgina 404."}];
+
+const pad=i=>String(i+1).padStart(2,'0');
+$('idx').innerHTML=S.map((x,i)=>`<a href="#r${i}" style="--c:${x.c}"><span class="n">${pad(i)}</span><span><b>${x.t}</b><br><small>${x.img.length?x.img.length+' referents':'Notes'}</small></span></a>`).join('');
+$('refs').innerHTML=S.map((x,i)=>`<section class="ref" id="r${i}" style="--c:${x.c}"><div class="rh"><div class="n">${pad(i)}</div><h2>${x.t}</h2><div class="l">${x.pg?`<a href="${x.pg}" style="font-weight:700">Veure a la maqueta →</a>`:''}${x.links.map(l=>`<a href="${l}" target="_blank" rel="noopener">${l.replace(/https?:\/\/(www\.)?/,'').replace(/\/$/,'')} ↗</a>`).join('')}</div></div>
+<div class="rb"><div class="tx"><h4>Què n'agafem</h4><ul>${x.q.map(q=>`<li>${q}</li>`).join('')}</ul>${x.dev?`<div class="dev"><b>Nota per al programador</b>${x.dev}</div>`:''}</div>
+<div class="gal">${x.img.map((m,j)=>`<figure class="${x.img.length===1||(x.img.length%2&&j===0)?'w':''}"><img loading="lazy" src="${m[0]}.jpg" alt="${m[1]}"><figcaption>${m[1]}</figcaption></figure>`).join('')}</div></div></section>`).join('');
+}
+
+
+{
+const V=[...document.querySelectorAll('.view')],bench=document.getElementById('bench'),nav=document.getElementById('nav');
+function show(v){V.forEach(x=>x.hidden=x.dataset.v!==v);const b=v==='benchmarking';bench.hidden=!b;
+ document.querySelectorAll('nav.nav,footer,.bm').forEach(x=>x.hidden=b);
+ document.body.className=b?'':(v==='inici'?'home':'inner');
+ document.querySelectorAll('.nav ul a').forEach(a=>a.style.textDecoration=a.getAttribute('href')==='#'+v?'underline':'');
+ if(v==='inici')window.dispatchEvent(new Event('resize'));}
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'inici';
+ if(h==='benchmarking'||V.some(x=>x.dataset.v===h)){show(h);scrollTo(0,0);return}
+ const el=document.getElementById(h);
+ if(el){const v=el.closest('.view');if(v){show(v.dataset.v);requestAnimationFrame(()=>el.scrollIntoView())}return}
+ if(A.T.some(t=>t.id===h)){show('equip');return}
+ if(/^n\d+$/.test(h)){show('noticies');return}
+ if(/^r\d+$/.test(h)){show('benchmarking');return}
+ show('inici')}
+addEventListener('hashchange',route);route();
+}
+
+</script>
+</body>
+</html>
